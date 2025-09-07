@@ -1,10 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import Input from "../components/Input";
 import SideCard from "../components/SideCard";
-import { Link} from "react-router-dom";
-
+import { Link } from "react-router-dom";
 
 const Login = () => {
+  const [userInfo, setUserInfo] = useState(null);
+  const handleChange = (event) => {
+    console.log(userInfo)
+    setUserInfo((prev) => ({
+      ...prev,
+      [event.target.name]: event.target.value,
+    }));
+  };
   return (
     <div className="flex min-h-svh">
       <div className="flex flex-col px-12 py-8 gap-y-5 w-full  md:w-270 lg:w-440">
@@ -20,25 +27,38 @@ const Login = () => {
         <div className="space-y-6 md:max-w-115">
           <div className="space-y-3">
             <p className="text-sm">Email Address</p>
-            <Input type="text" placeholder="jhon@example.com" />
+            <Input
+              type="email"
+              placeholder="jhon@example.com"
+              name="email"
+              onchange={handleChange}
+            />
           </div>
           <div className="space-y-3 ">
             <p className="text-sm">Password</p>
-            <Input type="password" placeholder="min 8 characters" />
+            <Input
+              type="password"
+              placeholder="min 8 characters"
+              name="password"
+              onchange={handleChange}
+            />
           </div>
           <button className="border w-full py-2.5 rounded-md bg-purple-500 text-white text-sm font-semibold cursor-pointer hover:bg-purple-400 transition-colors duration-300">
             LOGIN
           </button>
           <p className="text-sm">
             Don't have an account?
-            <Link to={'/signUp'} className="ml-1 underline text-purple-600 font-semibold cursor-pointer">
+            <Link
+              to={"/signUp"}
+              className="ml-1 underline text-purple-600 font-semibold cursor-pointer"
+            >
               SignUp
             </Link>
           </p>
         </div>
       </div>
 
-      <SideCard/>
+      <SideCard />
     </div>
   );
 };

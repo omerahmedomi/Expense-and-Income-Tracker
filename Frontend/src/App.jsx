@@ -1,11 +1,13 @@
 import React from "react"
+import Login from "./pages/Login"
 
 function App() {
   
 
   return (
     <>
-      <h2>d</h2>
+      
+      <Login/>
     </>
   )
 }

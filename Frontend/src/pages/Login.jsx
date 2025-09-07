@@ -1,0 +1,34 @@
+import React from "react";
+import Input from "../components/Input";
+
+
+const Login = () => {
+  return (
+    <div className="flex flex-col px-12 py-8 gap-y-5">
+      <h1 className="text-purple-600 text-2xl font-bold md:mb-10">Expense Tracker</h1>
+      <div className="space-y-1 mb-2">
+        <h2 className="font-semibold text-xl">
+          Welcome to Your Expense Tracker
+        </h2>
+        <p className="text-xs">Please Enter Your Login Details</p>
+      </div>
+      <div className="space-y-6 md:max-w-115">
+        <div className="space-y-3">
+          <p className="text-sm">Email Address</p>
+          <Input type="text" placeholder="jhon@example.com"/>
+        </div>
+        <div className="space-y-3 ">
+          <p className="text-sm">Password</p>
+        <Input type="password" placeholder="min 8 characters"/>
+        </div>
+        <button className="border w-full py-2.5 rounded-md bg-purple-500 text-white text-sm font-semibold cursor-pointer hover:bg-purple-400 transition-colors duration-300">LOGIN</button>
+        <p className="text-sm">
+          Don't have an account?<span className="ml-1 underline text-purple-600 font-semibold cursor-pointer">SignUp</span>
+        </p>
+      </div>
+      
+    </div>
+  );
+};
+
+export default Login;

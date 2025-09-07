@@ -15,7 +15,7 @@ const Input = ({ type, placeholder }) => {
           className="absolute right-6 text-gray-400 cursor-pointer "
           onClick={() => setIsPasswordVisible((prev) => !prev)}
         >
-          {isPasswordVisible ? <Eye size={17} /> : <EyeClosed size={17} />}
+          {isPasswordVisible ? <Eye size={17} className="text-purple-500" /> : <EyeClosed size={17} />}
         </span>
       )}
     </div>

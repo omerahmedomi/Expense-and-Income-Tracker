@@ -28,7 +28,7 @@ const Header = () => {
   return (
     <div className="flex py-4 px-6 gap-x-6 items-center border-b border-gray-200 sticky top-0 bg-white  ">
       <span
-        className="lg:hidden cursor-pointer"
+        className="min-[1105px]:hidden cursor-pointer"
         onClick={() => setIsMenuOpen((prev) => !prev)}
       >
         {isMenuOpen ? <XIcon /> : <MenuIcon />}
@@ -36,7 +36,7 @@ const Header = () => {
       <h1 className="text-2xl text-purple-600 font-bold ">Expense Tracker</h1>
 
       <div
-        className={`shadow  transition-all duration-1000 ease-in-out flex flex-col items-center w-70 h-svh absolute gap-y-5 top-full left-0 lg:translate-x-0  bg-white z-50  ${
+        className={`shadow  transition-all duration-1000 ease-in-out flex flex-col items-center w-64 h-svh absolute gap-y-5 top-full left-0 min-[1105px]:translate-x-0  bg-white z-50  ${
           isMenuOpen
             ? " translate-x-0"
             : " -translate-x-full"

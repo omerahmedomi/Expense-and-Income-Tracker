@@ -14,8 +14,8 @@ const Dashboard = () => {
     <>
       <Header />
       
-      <div className=" lg:ml-70 contents-wrapper px-5 py-6 bg-red-500 lg:h-svh lg:overflow-y-scroll">
-        <div className="amounts flex flex-col lg:flex-row space-y-6 lg:space-y-0 lg:justify-center">
+      <div className=" min-[1105px]:ml-64 contents-wrapper px-5 py-6  ">
+        <div className="amounts flex flex-col md:flex-row space-y-6 md:space-y-0 md:gap-x-6 *:md:flex-1">
           <div className="total-balance flex items-center gap-x-6 px-6 py-6 rounded-2xl shadow border border-blue-50">
             <span className="rounded-full bg-purple-500 p-4">
               <CreditCardIcon className="text-white" size={25} />

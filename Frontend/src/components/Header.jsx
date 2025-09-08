@@ -26,7 +26,7 @@ const Header = () => {
   ];
   const [Tab, setTab] = useState(Tabs[0].text);
   return (
-    <div className="flex py-4 px-6 gap-x-6 items-center shadow relative">
+    <div className="flex py-4 px-6 gap-x-6 items-center border-b border-gray-200 sticky top-0 bg-white  ">
       <span
         className="lg:hidden cursor-pointer"
         onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -36,13 +36,13 @@ const Header = () => {
       <h1 className="text-2xl text-purple-600 font-bold ">Expense Tracker</h1>
 
       <div
-        className={`shadow transition-all duration-1000 ease-in-out flex flex-col items-center w-70 h-svh absolute gap-y-5 top-full left-0 lg:translate-x-0 lg:opacity-100 ${
+        className={`shadow  transition-all duration-1000 ease-in-out flex flex-col items-center w-70 h-svh absolute gap-y-5 top-full left-0 lg:translate-x-0  bg-white z-50  ${
           isMenuOpen
-            ? "opacity-100 translate-x-0"
-            : "opacity-0 -translate-x-full"
+            ? " translate-x-0"
+            : " -translate-x-full"
         }`}
       >
-        <div className="size-20 bg-green-300 rounded-full mt-6">
+        <div className="size-20 bg-green-300 rounded-full mt-6 ">
           <img src="" alt="" className=" rounded-full h-full w-full" />
         </div>
         <h2 className="full-name font-semibold">Umer Ahmed</h2>

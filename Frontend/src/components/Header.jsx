@@ -7,6 +7,7 @@ import {
   XIcon,
 } from "lucide-react";
 import React, { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -36,10 +37,8 @@ const Header = () => {
       <h1 className="text-2xl text-purple-600 font-bold ">Expense Tracker</h1>
 
       <div
-        className={`shadow  transition-all duration-1000 ease-in-out flex flex-col items-center w-64 h-svh absolute gap-y-5 top-full left-0 min-[1105px]:translate-x-0  bg-white z-50  ${
-          isMenuOpen
-            ? " translate-x-0"
-            : " -translate-x-full"
+        className={`shadow  transition-all duration-800 ease-in-out flex flex-col items-center w-64 h-svh absolute gap-y-5 top-full left-0 min-[1105px]:translate-x-0  bg-white z-50  ${
+          isMenuOpen ? " translate-x-0" : " -translate-x-full"
         }`}
       >
         <div className="size-20 bg-green-300 rounded-full mt-6 ">
@@ -48,19 +47,25 @@ const Header = () => {
         <h2 className="full-name font-semibold">Umer Ahmed</h2>
         <ul className="navs space-y-5 *:w-55 *:px-5 *:py-3 *:rounded-md">
           {Tabs.map((tab, index) => (
-            <li
+            <NavLink
               key={index}
-              className={`flex gap-x-4 cursor-pointer  items-center ${
-                Tab == tab.text && "bg-purple-600 text-white"
-              } ${
-                ! (Tab == tab.text) &&
-                "hover:bg-purple-100 transition-colors duration-300"
-              }`}
-              onClick={() => setTab(Tabs[index].text)}
+              to={`/${tab.text}`}
+              className={({ isActive }) =>
+                `flex gap-x-4 cursor-pointer  items-center ${
+                  isActive && "bg-purple-600 text-white"
+                } `
+              }
+              // ${
+              //   Tab == tab.text && "bg-purple-600 text-white"
+              // } ${
+              //   !(Tab == tab.text) &&
+              //   "hover:bg-purple-100 transition-colors duration-300"
+              // }
+              // onClick={() => setTab(Tabs[index].text)}
             >
               <span>{tab.icon}</span>
               <p>{tab.text.split("")[0].toUpperCase() + tab.text.slice(1)}</p>
-            </li>
+            </NavLink>
           ))}
           <li className="flex gap-x-4 items-center cursor-pointer hover:bg-purple-100 transition-colors duration-300">
             <span>

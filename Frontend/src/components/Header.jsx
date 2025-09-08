@@ -1,12 +1,34 @@
-import { HandCoins, LayoutDashboard, LogOut, MenuIcon, Wallet, Wallet2, XIcon } from "lucide-react";
+import {
+  HandCoins,
+  LayoutDashboard,
+  LogOut,
+  MenuIcon,
+  Wallet2,
+  XIcon,
+} from "lucide-react";
 import React, { useState } from "react";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const Tabs = [
+    {
+      text: "dashboard",
+      icon: <LayoutDashboard size={20} />,
+    },
+    {
+      text: "income",
+      icon: <Wallet2 size={20} />,
+    },
+    {
+      text: "expense",
+      icon: <HandCoins size={20} />,
+    },
+  ];
+  const [Tab, setTab] = useState(Tabs[0].text);
   return (
     <div className="flex py-4 px-6 gap-x-6 items-center shadow relative">
       <span
-        className="lg:hidden"
+        className="lg:hidden cursor-pointer"
         onClick={() => setIsMenuOpen((prev) => !prev)}
       >
         {isMenuOpen ? <XIcon /> : <MenuIcon />}
@@ -25,13 +47,28 @@ const Header = () => {
         </div>
         <h2 className="full-name font-semibold">Umer Ahmed</h2>
         <ul className="navs space-y-5 *:w-55 *:px-5 *:py-3 *:rounded-md">
-          <li className="flex gap-x-4 w bg-purple-600 text-white items-center">
+          {Tabs.map((tab, index) => (
+            <li
+              key={index}
+              className={`flex gap-x-4 cursor-pointer  items-center ${
+                Tab == tab.text && "bg-purple-600 text-white"
+              } ${
+                ! (Tab == tab.text) &&
+                "hover:bg-purple-100 transition-colors duration-300"
+              }`}
+              onClick={() => setTab(Tabs[index].text)}
+            >
+              <span>{tab.icon}</span>
+              <p>{tab.text.split("")[0].toUpperCase() + tab.text.slice(1)}</p>
+            </li>
+          ))}
+          <li className="flex gap-x-4 items-center cursor-pointer hover:bg-purple-100 transition-colors duration-300">
             <span>
-              <LayoutDashboard size={20} />
+              <LogOut size={20} />
             </span>
-            <p>Dashboard</p>
+            <p>Logout</p>
           </li>
-          <li className="flex gap-x-4 items-center">
+          {/* <li className="flex gap-x-4 items-center">
             <span>
               <Wallet2 size={20} />
             </span>
@@ -43,12 +80,7 @@ const Header = () => {
             </span>
             <p>Expense</p>
           </li>
-          <li className="flex gap-x-4 items-center">
-            <span>
-              <LogOut size={20} />
-            </span>
-            <p>Logout</p>
-          </li>
+           */}
         </ul>
       </div>
     </div>

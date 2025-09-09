@@ -15,7 +15,7 @@ export const registerUser = async (req, res, next) => {
   try {
     const { fullName, email, password } = req.body;
 
-    console.log(req.body)
+    console.log(req.body);
 
     const existingUser = await User.findOne({ email });
 
@@ -64,4 +64,34 @@ export const registerUser = async (req, res, next) => {
   }
 };
 
-export const loginUser = async (req, res, next) => {};
+export const loginUser = async (req, res, next) => {
+  const { email, password } = req.body;
+  try {
+    const user = await User.findOne({ email });
+    if (!user) {
+      const error = new Error("User doesn't exist");
+      error.statusCode = 404;
+      throw error;
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+      const error = new Error("Incorrect Password");
+      error.statusCode = 401;
+      throw error;
+    }
+
+    res.status(200).json({
+      message: "Logged in successfully",
+      user: {
+        id: user._id,
+        fullName: user.fullName,
+      },
+      token: generateToken(user._id),
+    });
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};

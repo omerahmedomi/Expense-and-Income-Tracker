@@ -13,7 +13,7 @@ import Input from "./Input";
 import Picker from "emoji-picker-react";
 import { useState } from "react";
 
-const AddModal = ({ isOpen, close }) => {
+const AddModal = ({ isOpen, close ,type }) => {
   const [isEmojiOpen, setIsEmojiOpen] = useState(false);
   const [emoji, setEmoji] = useState(null);
   return (
@@ -22,7 +22,7 @@ const AddModal = ({ isOpen, close }) => {
         <div className="fixed inset-0 w-full  py-8 overflow-y-scroll bg-black/20 flex flex-col  items-center  ">
           <div className="w-9/10 sm:max-w-160 bg-white  flex flex-col space-y-4 rounded-md ">
             <div className="flex justify-between items-center border-b p-5 border-blue-100  ">
-              <p className="text-lg font-semibold">Add Expense</p>
+              <p className="text-lg font-semibold">Add {type}</p>
 
               <XCircle
                 className="text-gray-500 cursor-pointer rounded-full p-2 hover:bg-gray-100 transition"
@@ -61,8 +61,13 @@ const AddModal = ({ isOpen, close }) => {
                 </div>
               </div>
               <div className="income source flex flex-col gap-y-4">
-                <p className="text-sm">Income Source</p>
-                <Input type="text" placeholder="Income Source (e.g. Salary)" />
+                <p className="text-sm">
+                  {type} {type == "Income" ? "Source" : "Category"}
+                </p>
+                <Input
+                  type="text"
+                  placeholder={`${type} ${type == 'Income' ? 'Source' : 'Category'} (e.g. ${type == 'Income' ? 'Salary' : 'Food'})`}
+                />
               </div>
               <div className="income source flex flex-col gap-y-4">
                 <p className="text-sm">Amount</p>

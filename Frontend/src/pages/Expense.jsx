@@ -33,6 +33,7 @@ const Expense = () => {
       <AddModal 
       isOpen={isModalOpen}
       close={()=>setIsModalOpen(false)}
+      type="Expense"
       />
     </div>
   );

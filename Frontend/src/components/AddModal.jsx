@@ -12,12 +12,48 @@ Input;
 import Input from "./Input";
 import Picker from "emoji-picker-react";
 import { useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 
-const AddModal = ({ isOpen, close ,type }) => {
+const AddModal = ({ isOpen, close, type }) => {
   const [isEmojiOpen, setIsEmojiOpen] = useState(false);
   const [emoji, setEmoji] = useState(null);
+  const [incomeInfo, setIncomeInfo] = useState({
+   source: null,
+    amount: null,
+    date: null,
+    category:null,
+  });
+
+  const handleChange = (event) => {
+    console.log(incomeInfo);
+    setIncomeInfo((prev) => ({
+      ...prev,
+      [event.target.name]: event.target.value,
+    }));
+  };
+
+  function addIncome() {
+    if (type == "Income" &&!incomeInfo.source ) {
+      toast.error("Source is required");
+      return;
+    }
+    if (type == "Expense" && !incomeInfo.category) {
+      toast.error("Category is required");
+      return;
+    }
+    if (!incomeInfo.amount) {
+      toast.error("Amount is required");
+      return;
+    }
+    if (!incomeInfo.date) {
+      toast.error("Date is required");
+      return;
+    }
+    toast.success(`${type} added successfully`);
+  }
   return (
     <>
+      <Toaster />
       {isOpen && (
         <div className="fixed inset-0 w-full  py-8 overflow-y-scroll bg-black/20 flex flex-col  items-center  ">
           <div className="w-9/10 sm:max-w-160 bg-white  flex flex-col space-y-4 rounded-md ">
@@ -29,6 +65,7 @@ const AddModal = ({ isOpen, close ,type }) => {
                 onClick={() => {
                   close();
                   setEmoji(null);
+                  setIncomeInfo(null);
                 }}
                 size={40}
               />
@@ -66,18 +103,38 @@ const AddModal = ({ isOpen, close ,type }) => {
                 </p>
                 <Input
                   type="text"
-                  placeholder={`${type} ${type == 'Income' ? 'Source' : 'Category'} (e.g. ${type == 'Income' ? 'Salary' : 'Food'})`}
+                  placeholder={`${type} ${
+                    type == "Income" ? "Source" : "Category"
+                  } (e.g. ${type == "Income" ? "Salary" : "Food"})`}
+                  value={type== "Income" ? incomeInfo.source :incomeInfo.category}
+                  name={type == 'Income' ? 'source':'category'}
+                  onchange={handleChange}
                 />
               </div>
               <div className="income source flex flex-col gap-y-4">
                 <p className="text-sm">Amount</p>
-                <Input type="number" placeholder="Amount (e.g. 5000)" />
+                <Input
+                  type="number"
+                  placeholder="Amount (e.g. 5000)"
+                  name="amount"
+                  onchange={handleChange}
+                  value={incomeInfo.amount}
+                />
               </div>
               <div className="income source flex flex-col gap-y-4">
-                <p className="text-sm">Income Source</p>
-                <Input type="date" placeholder="" />
+                <p className="text-sm">Date</p>
+                <Input
+                  type="date"
+                  placeholder=""
+                  onchange={handleChange}
+                  name="date"
+                  value={incomeInfo.date}
+                />
               </div>
-              <button className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold">
+              <button
+                className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold"
+                onClick={() => addIncome()}
+              >
                 Add Expense
               </button>
             </div>

@@ -3,7 +3,7 @@ import { Eye, EyeClosed} from "lucide-react";
 
 
 
-const Input = ({ type, placeholder,name ,onchange}) => {
+const Input = ({ type, placeholder,name ,onchange,value}) => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
  
 
@@ -15,6 +15,7 @@ const Input = ({ type, placeholder,name ,onchange}) => {
         className="border border-blue-100 w-full rounded-2xl focus:outline-none px-5 py-3 bg-blue-50 text-sm"
         placeholder={placeholder}
         name={name}
+        value={value}
         onChange={onchange}
       />
       {type == "password" && (

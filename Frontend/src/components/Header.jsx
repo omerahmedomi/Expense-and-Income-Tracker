@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import Toaster from 'react-hot-toast'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -28,6 +29,7 @@ const Header = () => {
   const [Tab, setTab] = useState(Tabs[0].text);
   return (
     <div className="flex py-4 px-6 gap-x-6 items-center border-b border-gray-200 sticky top-0 bg-white  ">
+      {/* <Toaster/> */}
       <span
         className="min-[1105px]:hidden cursor-pointer"
         onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -46,6 +48,7 @@ const Header = () => {
         </div>
         <h2 className="full-name font-semibold">Umer Ahmed</h2>
         <ul className="navs space-y-5 *:w-55 *:px-5 *:py-3 *:rounded-md">
+          
           {Tabs.map((tab, index) => (
             <NavLink
               key={index}
@@ -87,6 +90,7 @@ const Header = () => {
           </li>
            */}
         </ul>
+        
       </div>
     </div>
   );

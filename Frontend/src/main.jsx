@@ -7,26 +7,13 @@ import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Expense from "./pages/Expense.jsx";
 import Income from "./pages/Income.jsx";
+import UserProvider from "./context/UserContext.jsx";
 
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    children: [
-      {
-        path: "/dashboard",
-        element: <Dashboard />,
-      },
-      {
-        path: "/income",
-        element: <Income />,
-      },
-      {
-        path: "/expense",
-        element: <Expense />,
-      },
-    ],
   },
   {
     path: "/login",
@@ -36,11 +23,24 @@ const router = createBrowserRouter([
     path: "/signUp",
     element: <SignUp />,
   },
+  {
+    path: "/dashboard",
+    element: <Dashboard />,
+  },
+  {
+    path: "/income",
+    element: <Income />,
+  },
+  {
+    path: "/expense",
+    element: <Expense />,
+  },
 ]);
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router}>
-      <App />
-    </RouterProvider>
+    <UserProvider>
+      <RouterProvider router={router}/>
+      
+    </UserProvider>
   </StrictMode>
 );

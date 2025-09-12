@@ -66,6 +66,7 @@ export const registerUser = async (req, res, next) => {
 
 export const loginUser = async (req, res, next) => {
   const { email, password } = req.body;
+  console.log(req.body)
   try {
     const user = await User.findOne({ email });
     if (!user) {
@@ -78,7 +79,7 @@ export const loginUser = async (req, res, next) => {
 
     if (!isPasswordValid) {
       const error = new Error("Incorrect Password");
-      error.statusCode = 401;
+      error.statusCode = 403;
       throw error;
     }
 
@@ -95,3 +96,21 @@ export const loginUser = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getUserInfo = async (req, res) => {
+  console.log("get user info called")
+  try {
+    const user = await User.findById(req.user.id).select("-password");
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    res.status(200).json(user);
+  } catch (error) {
+    res
+      .status(500)
+      .json({ message: "Error getting user info", error: error.message });
+  }
+};
+

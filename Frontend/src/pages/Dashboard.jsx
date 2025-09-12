@@ -11,13 +11,15 @@ import {
   ShoppingCart,
   ArrowRight,
 } from "lucide-react";
+import useUserAuth from "../hooks/useUserAuth";
 
 const Dashboard = () => {
+  useUserAuth()
+  
   return (
     <>
-     
-
-      
+      <Header />
+      <div className=" min-[1105px]:ml-64 contents-wrapper px-5 py-6 space-y-6">
         <div className="amounts flex flex-col md:flex-row space-y-6 md:space-y-0 md:gap-x-6 *:md:flex-1">
           <div className="total-balance flex items-center gap-x-6 px-6 py-6 rounded-2xl shadow border border-blue-50">
             <span className="rounded-full bg-purple-500 p-4">
@@ -87,7 +89,7 @@ const Dashboard = () => {
             <p className="text-lg">Last 60 Days Income </p>
           </div>
         </div>
-  
+      </div>
     </>
   );
 };

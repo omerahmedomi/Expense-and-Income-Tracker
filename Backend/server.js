@@ -4,6 +4,8 @@ import connectToDatabase from "./database/mongodb.js";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
+import incomeRoutes from "./routes/income.routes.js";
+import expenseRoutes from "./routes/expense.routes.js";
 
 const app = express();
 
@@ -20,10 +22,13 @@ app.use(express.json());
 
 
 
-app.get("/test", (req, res) => res.json({ ok: true }));
+// app.get("/test", (req, res) => res.json({ ok: true }));
 
 
 app.use('/api/v1/auth',authRoutes)
+app.use('/api/v1/income',incomeRoutes)
+app.use('/api/v1/expense',expenseRoutes)
+
 
 app.use(errorMiddleware)
 

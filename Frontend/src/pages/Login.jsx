@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axiosInstance from "../utils/axiosInstance";
 import { UserContext } from "../context/UserContext";
 import axios from "axios";
+import { API_PATHS } from "../utils/apiPaths";
 
 const Login = () => {
   const [userInfo, setUserInfo] = useState(null);
@@ -26,7 +27,7 @@ const Login = () => {
       return;
     }
     try {
-      const response = await axiosInstance.post("/api/v1/auth/login", {
+      const response = await axiosInstance.post(API_PATHS.AUTH.LOGIN, {
         email: userInfo.email,
         password: userInfo.password,
       });

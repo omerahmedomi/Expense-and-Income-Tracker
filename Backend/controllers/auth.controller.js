@@ -98,7 +98,7 @@ export const loginUser = async (req, res, next) => {
 };
 
 export const getUserInfo = async (req, res) => {
-  console.log("get user info called")
+
   try {
     const user = await User.findById(req.user.id).select("-password");
 

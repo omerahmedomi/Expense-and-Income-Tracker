@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import AddModal from "../components/AddModal";
 import useUserAuth from "../hooks/useUserAuth";
 import Header from "../components/Header";
+import IncomeTransacton from "../components/IncomeTransacton";
 
 const Income = () => {
 
@@ -29,12 +30,17 @@ const Income = () => {
               <p className="">Add Income</p>
             </button>
           </div>
-          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 flex justify-between items-start">
-            <p className="text-lg">Income Transaction Details</p>
-            <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
-              <Download size={15} />
-              Download
-            </button>
+          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+            <div className="flex justify-between items-start">
+              <p className="text-lg">Income Transaction Details</p>
+              <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+                <Download size={15} />
+                Download
+              </button>
+            </div>
+            <div className="income-trasactions mt-2">
+              <IncomeTransacton/>
+            </div>
           </div>
           <AddModal
             isOpen={isModalOpen}

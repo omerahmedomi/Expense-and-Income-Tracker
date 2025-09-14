@@ -1,0 +1,31 @@
+import { ForkKnife, Trash2, TrendingUp } from "lucide-react";
+import React from "react";
+
+const Transacton = () => {
+  return (
+    <div className=" flex justify-between hover:bg-gray-200 transition-colors duration-200 w-full p-3 rounded-md group">
+      <div className="icon-and-source-wrapper flex items-center gap-x-4">
+        <div className="icon rounded-full bg-blue-50 p-3 ">
+          <ForkKnife size={20} className=" " />
+        </div>
+        <div className="source text-sm font-semibold"> Salary</div>
+      </div>
+      <div className="date-and-trend-wrapper flex items-center text-xs gap-x-5">
+        <p className="date  text-gray-500">16 Sep 2025</p>
+        <button className="delete-transaction invisible group-hover:visible text-gray-400 hover:text-red-500 cursor-pointer transition-colors duration-200">
+          <Trash2 size={17} />
+        </button>
+        <div className="trend flex items-center bg-green-50 rounded-md px-3 py-1.5 gap-x-2 text-green-600 ">
+          <div>
+            <p className="font-semibold">+ USD 44</p>
+          </div>
+          <span>
+            <TrendingUp size={16} />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Transacton;

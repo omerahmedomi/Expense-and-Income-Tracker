@@ -3,11 +3,10 @@ import React, { useState } from "react";
 import AddModal from "../components/AddModal";
 import useUserAuth from "../hooks/useUserAuth";
 import Header from "../components/Header";
-import IncomeTransacton from "../components/IncomeTransacton";
+import Transacton from "../components/Transacton";
 
 const Income = () => {
-
-  useUserAuth()
+  useUserAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <>
@@ -39,7 +38,7 @@ const Income = () => {
               </button>
             </div>
             <div className="income-trasactions mt-2">
-              <IncomeTransacton/>
+              <Transacton type={'Income'} />
             </div>
           </div>
           <AddModal

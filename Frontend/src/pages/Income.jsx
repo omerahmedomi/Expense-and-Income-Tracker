@@ -37,8 +37,9 @@ const Income = () => {
                 Download
               </button>
             </div>
-            <div className="income-trasactions mt-2">
-              <Transacton type={'Income'} />
+            <div className="income-trasactions mt-2 space-y-2">
+              <Transacton type={"Income"} />
+              <Transacton type={"Income"} />
             </div>
           </div>
           <AddModal

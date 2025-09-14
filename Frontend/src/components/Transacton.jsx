@@ -1,7 +1,7 @@
 import { ForkKnife, Trash2, TrendingUp } from "lucide-react";
 import React from "react";
 
-const Transacton = ({ type }) => {
+const Transacton = ({ type,where }) => {
   return (
     <div className=" flex justify-between hover:bg-gray-200 transition-colors duration-200 w-full p-3 rounded-md group">
       <div className="icon-and-source-wrapper flex items-center gap-x-4">
@@ -12,7 +12,7 @@ const Transacton = ({ type }) => {
       </div>
       <div className="date-and-trend-wrapper flex items-center text-xs gap-x-5">
         <p className="date  text-gray-500">16 Sep 2025</p>
-        <button className="delete-transaction invisible group-hover:visible text-gray-400 hover:text-red-500 cursor-pointer transition-colors duration-200">
+        <button className={`delete-transaction invisible group-hover:visible text-gray-400 hover:text-red-500 cursor-pointer transition-colors duration-200 ${where == 'dashboard' && 'hidden'} `}>
           <Trash2 size={17} />
         </button>
         <div

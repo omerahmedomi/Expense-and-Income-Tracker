@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import useUserAuth from "../hooks/useUserAuth";
+import Transacton from "../components/Transacton";
 
 const Dashboard = () => {
   useUserAuth()
@@ -64,26 +65,42 @@ const Dashboard = () => {
                 </button>
               </div>
             </div>
+            <div className="space-y-2 mt-2">
+              <Transacton where={"dashboard"} />
+              <Transacton where={"dashboard"} />
+            </div>
           </div>
           <div className="finance-overview h-100 px-6 py-6 rounded-2xl shadow border border-blue-50">
             <p className="text-lg">Finance Overview</p>
           </div>
-          <div className="expense-transactions px-6 py-6 rounded-2xl shadow border border-blue-50 flex justify-between items-start">
-            <p className="text-lg">Expense Transactions</p>
-            <button className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
-              See More
-              <ArrowRight size={15} />
-            </button>
+          <div className="expense-transactions px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+            <div className="flex justify-between items-start">
+              <p className="text-lg">Expense Transactions</p>
+              <button className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+                See More
+                <ArrowRight size={15} />
+              </button>
+            </div>
+            <div className="space-y-2 mt-2">
+              <Transacton where={"dashboard"} />
+              <Transacton where={"dashboard"} />
+            </div>
           </div>
           <div className="last-30-expense px-6 py-6 h-100 rounded-2xl shadow border border-blue-50">
             <p className="text-lg">Last 30 Days Expenses </p>
           </div>
-          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 flex justify-between items-start">
-            <p className="text-lg">Recent Income </p>
-            <button className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
-              See More
-              <ArrowRight size={15} />
-            </button>
+          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+            <div className="flex justify-between items-start">
+              <p className="text-lg">Recent Income </p>
+              <button className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+                See More
+                <ArrowRight size={15} />
+              </button>
+            </div>
+            <div className="space-y-2 mt-2">
+              <Transacton where={"dashboard"} />
+              <Transacton where={"dashboard"} />
+            </div>
           </div>
           <div className="last-60-income px-6 py-6 h-100 rounded-2xl shadow border border-blue-50 ">
             <p className="text-lg">Last 60 Days Income </p>

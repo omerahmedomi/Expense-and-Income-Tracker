@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import User from "./user.model";
+
 
 const expenseSchema = mongoose.Schema({
   userId: {

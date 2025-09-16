@@ -1,10 +1,10 @@
 import Income from "../model/income.model.js";
-import User from "../model/user.model.js";
+
 
 
 export const addIncome = async (req, res, next) => {
   try {
-    const {source,amount,emoji,date,user} = req.body.income
+    const {source,amount,emoji,date,user} = req.body.data
 
     console.log(source,amount,emoji,date,user)
     const income = await Income.create({source,amount,emoji,date,userId:user._id})

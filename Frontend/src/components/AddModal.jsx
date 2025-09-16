@@ -20,7 +20,7 @@ import { UserContext } from "../context/UserContext";
 const AddModal = ({ isOpen, close, type }) => {
   const [isEmojiOpen, setIsEmojiOpen] = useState(false);
   const [emoji, setEmoji] = useState(null);
-  const [incomeInfo, setIncomeInfo] = useState({
+  const [Info, setInfo] = useState({
     source: null,
     amount: null,
     date: null,
@@ -30,34 +30,34 @@ const AddModal = ({ isOpen, close, type }) => {
   const { user } = useContext(UserContext);
 
   const handleChange = (event) => {
-    console.log(incomeInfo);
-    setIncomeInfo((prev) => ({
+    console.log(Info);
+    setInfo((prev) => ({
       ...prev,
       [event.target.name]: event.target.value,
     }));
   };
 
   async function addIncome() {
-    if (type == "Income" && !incomeInfo.source) {
+    if (type == "Income" && !Info.source) {
       toast.error("Source is required");
       return;
     }
-    if (type == "Expense" && !incomeInfo.category) {
+    if (type == "Expense" && !Info.category) {
       toast.error("Category is required");
       return;
     }
-    if (!incomeInfo.amount) {
+    if (!Info.amount) {
       toast.error("Amount is required");
       return;
     }
-    if (!incomeInfo.date) {
+    if (!Info.date) {
       toast.error("Date is required");
       return;
     }
 
     try {
-      const result = await axiosInstance.post(API_PATHS.INCOME.ADD_INCOME, {
-        income: { ...incomeInfo, emoji, user },
+      const result = await axiosInstance.post(type == 'Income' ?  API_PATHS.INCOME.ADD_INCOME : API_PATHS.EXPENSE.ADD_EXPENSE, {
+        data: { ...Info, emoji, user },
       });
       close();
       console.log(result);
@@ -80,7 +80,7 @@ const AddModal = ({ isOpen, close, type }) => {
                 onClick={() => {
                   close();
                   setEmoji(null);
-                  setIncomeInfo(null);
+                  setInfo(null);
                 }}
                 size={40}
               />
@@ -122,7 +122,7 @@ const AddModal = ({ isOpen, close, type }) => {
                     type == "Income" ? "Source" : "Category"
                   } (e.g. ${type == "Income" ? "Salary" : "Food"})`}
                   value={
-                    type == "Income" ? incomeInfo.source : incomeInfo.category
+                    type == "Income" ? Info.source : Info.category
                   }
                   name={type == "Income" ? "source" : "category"}
                   onchange={handleChange}
@@ -135,7 +135,7 @@ const AddModal = ({ isOpen, close, type }) => {
                   placeholder="Amount (e.g. 5000)"
                   name="amount"
                   onchange={handleChange}
-                  value={incomeInfo.amount}
+                  value={Info.amount}
                 />
               </div>
               <div className="income source flex flex-col gap-y-4">
@@ -145,7 +145,7 @@ const AddModal = ({ isOpen, close, type }) => {
                   placeholder=""
                   onchange={handleChange}
                   name="date"
-                  value={incomeInfo.date}
+                  value={Info.date}
                 />
               </div>
               <button

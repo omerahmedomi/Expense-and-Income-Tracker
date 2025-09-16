@@ -51,7 +51,7 @@ const Dashboard = () => {
           </div>
         </div>
         <div className="extra-info space-y-6 md:grid grid-cols-2 gap-x-6 *:md:h-100">
-          <div className="recent-transactions px-6 py-6 rounded-2xl shadow border border-blue-50">
+          <div className="recent-transactions px-6 py-6 rounded-2xl shadow border border-blue-50 space-y-7">
             <div className="flex justify-between">
               <p className="text-lg">Recent Transactions</p>
               <div className="space-x-2 flex items-center">
@@ -73,7 +73,7 @@ const Dashboard = () => {
           <div className="finance-overview h-100 px-6 py-6 rounded-2xl shadow border border-blue-50">
             <p className="text-lg">Finance Overview</p>
           </div>
-          <div className="expense-transactions px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+          <div className="expense-transactions px-6 py-6 rounded-2xl shadow border border-blue-50 space-y-7 ">
             <div className="flex justify-between items-start">
               <p className="text-lg">Expense Transactions</p>
               <button className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
@@ -89,7 +89,7 @@ const Dashboard = () => {
           <div className="last-30-expense px-6 py-6 h-100 rounded-2xl shadow border border-blue-50">
             <p className="text-lg">Last 30 Days Expenses </p>
           </div>
-          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 space-y-7">
             <div className="flex justify-between items-start">
               <p className="text-lg">Recent Income </p>
               <button className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">

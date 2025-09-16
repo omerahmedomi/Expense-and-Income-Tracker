@@ -11,18 +11,23 @@ Input;
 
 import Input from "./Input";
 import Picker from "emoji-picker-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import axiosInstance from "../utils/axiosInstance";
+import { API_PATHS } from "../utils/apiPaths";
+import { UserContext } from "../context/UserContext";
 
 const AddModal = ({ isOpen, close, type }) => {
   const [isEmojiOpen, setIsEmojiOpen] = useState(false);
   const [emoji, setEmoji] = useState(null);
   const [incomeInfo, setIncomeInfo] = useState({
-   source: null,
+    source: null,
     amount: null,
     date: null,
-    category:null,
+    category: null,
   });
+
+  const { user } = useContext(UserContext);
 
   const handleChange = (event) => {
     console.log(incomeInfo);
@@ -32,8 +37,8 @@ const AddModal = ({ isOpen, close, type }) => {
     }));
   };
 
-  function addIncome() {
-    if (type == "Income" &&!incomeInfo.source ) {
+  async function addIncome() {
+    if (type == "Income" && !incomeInfo.source) {
       toast.error("Source is required");
       return;
     }
@@ -48,6 +53,16 @@ const AddModal = ({ isOpen, close, type }) => {
     if (!incomeInfo.date) {
       toast.error("Date is required");
       return;
+    }
+
+    try {
+      const result = await axiosInstance.post(API_PATHS.INCOME.ADD_INCOME, {
+        income: { ...incomeInfo, emoji, user },
+      });
+      close();
+      console.log(result);
+    } catch (error) {
+      console.log(error);
     }
     toast.success(`${type} added successfully`);
   }
@@ -106,8 +121,10 @@ const AddModal = ({ isOpen, close, type }) => {
                   placeholder={`${type} ${
                     type == "Income" ? "Source" : "Category"
                   } (e.g. ${type == "Income" ? "Salary" : "Food"})`}
-                  value={type== "Income" ? incomeInfo.source :incomeInfo.category}
-                  name={type == 'Income' ? 'source':'category'}
+                  value={
+                    type == "Income" ? incomeInfo.source : incomeInfo.category
+                  }
+                  name={type == "Income" ? "source" : "category"}
                   onchange={handleChange}
                 />
               </div>
@@ -135,7 +152,7 @@ const AddModal = ({ isOpen, close, type }) => {
                 className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold"
                 onClick={() => addIncome()}
               >
-                Add Expense
+                Add {type}
               </button>
             </div>
           </div>

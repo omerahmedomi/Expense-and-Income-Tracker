@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const userSchema = mongoose.Schema(
+const userSchema = new mongoose.Schema(
   {
     fullName: { type: String, trim:true, required: [true,'Full Name is required'] },
     email: {
@@ -18,7 +18,7 @@ const userSchema = mongoose.Schema(
     },
     profileImageUrl: { type: String, default: null },
   },
-  { timestamps: true }
+  {timestamps:true }
 );
 
 const User = mongoose.model('User',userSchema)

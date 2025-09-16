@@ -30,6 +30,7 @@ const Header = () => {
   return (
     <div className="flex py-4 px-6 gap-x-6 items-center border-b border-gray-200 sticky top-0 bg-white  ">
       {/* <Toaster/> */}
+      
       <span
         className="min-[1105px]:hidden cursor-pointer"
         onClick={() => setIsMenuOpen((prev) => !prev)}

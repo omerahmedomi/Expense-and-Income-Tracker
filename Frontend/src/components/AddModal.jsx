@@ -95,7 +95,7 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
               />
             </div>
             <div className="flex flex-col p-4  space-y-4">
-              <div className="picker flex gap-x-4 items-start">
+              <div className="picker flex flex-wrap gap-x-4 items-start">
                 <span className="size-12 flex justify-center items-center rounded-md bg-purple-100 text-4xl">
                   {emoji || <Image className="text-purple-700" />}
                 </span>
@@ -105,13 +105,14 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
                 >
                   {emoji ? "Change Icon" : "Select Icon"}
                 </button>
-                <div className="relative">
+                <div className="relative  ">
                   {isEmojiOpen && (
-                    <div>
+                    <div className=" ">
                       <Picker
                         onEmojiClick={(emojiObject) =>
                           setEmoji(emojiObject.emoji)
                         }
+                       
                       />
                       <XCircle
                         className="absolute -top-2.5 -right-2.5 z-40 bg-white text-gray-400 hover:text-gray-500 cursor-pointer transition"
@@ -158,7 +159,7 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
                 />
               </div>
               <button
-                className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold w-25  flex justify-center"
+                className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold w-28  flex justify-center"
                 onClick={() => addIncome()}
               >
                 {loading ? <Loader size={14}/>: `Add ${type}`}

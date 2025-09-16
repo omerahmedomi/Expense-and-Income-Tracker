@@ -1,14 +1,35 @@
-import { Plus,Download } from 'lucide-react';
-import React, { useEffect, useState } from 'react'
-import AddModal from '../components/AddModal';
-import useUserAuth from '../hooks/useUserAuth';
-import Header from '../components/Header';
-
+import { Plus, Download, Loader } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import AddModal from "../components/AddModal";
+import useUserAuth from "../hooks/useUserAuth";
+import Header from "../components/Header";
+import axiosInstance from "../utils/axiosInstance";
+import { API_PATHS } from "../utils/apiPaths";
+import Transacton from "../components/Transacton";
 
 const Expense = () => {
-// useUserAuth()
+  // useUserAuth()
 
-  const [isModalOpen,setIsModalOpen] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [expenses, setExpenses] = useState([]);
+  const fetchExpense = async () => {
+    try {
+      setIsLoading(true);
+      const response = await axiosInstance.get(API_PATHS.EXPENSE.GET_ALL_EXPENSE);
+      console.log(response);
+      setExpenses(response.data.userExpenses);
+      console.log(expenses);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchExpense()
+  }, []);
   return (
     <>
       <Header />
@@ -32,22 +53,38 @@ const Expense = () => {
               <p className="">Add Expense</p>
             </button>
           </div>
-          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 flex justify-between items-start">
-            <p className="text-lg">Expense Transaction Details</p>
-            <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
-              <Download size={15} />
-              Download
-            </button>
+          <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+            <div className="flex justify-between items-start">
+              <p className="text-lg">Expense Transaction Details</p>
+              <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+                <Download size={15} />
+                Download
+              </button>
+            </div>
+
+            <div className="expense-trasactions mt-2 space-y-2 ">
+              {isLoading ? (
+                <Loader className="mx-auto" />
+              ) : (
+                <div className="md:grid grid-cols-2 gap-3">
+                  {expenses?.map((expense, index) => (
+                    <Transacton key={index} type={"Expense"} data={expense} />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
+
           <AddModal
             isOpen={isModalOpen}
             close={() => setIsModalOpen(false)}
             type="Expense"
+            loadData={fetchExpense}
           />
         </div>
       </div>
     </>
   );
-}
+};
 
-export default Expense
+export default Expense;

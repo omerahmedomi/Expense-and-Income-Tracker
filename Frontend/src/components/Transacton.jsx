@@ -1,4 +1,4 @@
-import { ForkKnife, Trash2, TrendingUp } from "lucide-react";
+import { ForkKnife, Trash2, TrendingDown, TrendingUp } from "lucide-react";
 import React from "react";
 import moment from 'moment'
 
@@ -9,7 +9,7 @@ const Transacton = ({ type,where,data }) => {
         <div className="icon rounded-full bg-blue-50 p-3 ">
           {data?.emoji || <ForkKnife size={20} className=" " />}
         </div>
-        <div className="source text-sm font-semibold"> {data?.source}</div>
+        <div className="source text-sm font-semibold"> {data?.source || data?.category}</div>
       </div>
       <div className="date-and-trend-wrapper flex items-center text-xs gap-x-5">
         <p className="date  text-gray-500">{moment(data?.date).format("ll")}</p>
@@ -28,10 +28,11 @@ const Transacton = ({ type,where,data }) => {
           }`}
         >
           <div>
-            <p className="font-semibold">+ USD {data?.amount}</p>
+            <p className="font-semibold">{type == "Income" ? '+':'-'} USD {data?.amount}</p>
           </div>
           <span>
-            <TrendingUp size={16} />
+            {type == "Income" ? <TrendingUp size={16} />:<TrendingDown size={16}/>}
+           
           </span>
         </div>
       </div>

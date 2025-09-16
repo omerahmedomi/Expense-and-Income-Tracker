@@ -21,9 +21,21 @@ export const addExpense = async (req, res, next) => {
     console.log(error);
   }
 };
-export const getAllExpense =()=>{
+export const getAllExpense = async (req, res, next) => {
+  try {
+    console.log(req.user);
+    const userExpenses = await Expense.find({ userId: req.user._id }).sort({
+      date: -1,
+    });
 
-}
+    res
+      .status(200)
+      .send({ message: "User Expenses fetched successfully", userExpenses });
+  } catch (error) {
+    next(error);
+    console.log();
+  }
+};
 export const deleteExpense =()=>{
 
     

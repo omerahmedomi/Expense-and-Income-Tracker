@@ -7,7 +7,7 @@ const expenseSchema = mongoose.Schema({
     ref: "User",
     required: true,
   },
-  icon: { type: String },
+  emoji: { type: String },
   category: { type: String, required: true },
   amount: { type: Number, required: true },
   date: { type: Date, default: Date.now },

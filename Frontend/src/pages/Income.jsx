@@ -68,7 +68,7 @@ const Income = () => {
                 <Loader className="mx-auto" />
               ) : (
                 <div className="md:grid grid-cols-2 gap-3">
-                  {incomes.map((income, index) => (
+                  {incomes?.map((income, index) => (
                     <Transacton key={index} type={"Income"} data={income} />
                   ))}
                 </div>

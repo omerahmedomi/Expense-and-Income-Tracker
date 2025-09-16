@@ -2,6 +2,8 @@ import {
   GalleryHorizontal,
   GalleryThumbnails,
   Image,
+  Loader,
+  LoaderPinwheel,
   LucideGalleryThumbnails,
   Mountain,
   XCircle,
@@ -26,6 +28,7 @@ const AddModal = ({ isOpen, close, type }) => {
     date: null,
     category: null,
   });
+  const [loading,setLoading] = useState(false)
 
   const { user } = useContext(UserContext);
 
@@ -56,15 +59,20 @@ const AddModal = ({ isOpen, close, type }) => {
     }
 
     try {
+      setLoading(true)
       const result = await axiosInstance.post(type == 'Income' ?  API_PATHS.INCOME.ADD_INCOME : API_PATHS.EXPENSE.ADD_EXPENSE, {
         data: { ...Info, emoji, user },
       });
       close();
       console.log(result);
+      toast.success(`${type} added successfully`);
     } catch (error) {
       console.log(error);
+    }finally{
+      setLoading(false)
+      setInfo(null)
     }
-    toast.success(`${type} added successfully`);
+    
   }
   return (
     <>
@@ -122,7 +130,7 @@ const AddModal = ({ isOpen, close, type }) => {
                     type == "Income" ? "Source" : "Category"
                   } (e.g. ${type == "Income" ? "Salary" : "Food"})`}
                   value={
-                    type == "Income" ? Info.source : Info.category
+                    type == "Income" ? Info?.source : Info?.category
                   }
                   name={type == "Income" ? "source" : "category"}
                   onchange={handleChange}
@@ -135,7 +143,7 @@ const AddModal = ({ isOpen, close, type }) => {
                   placeholder="Amount (e.g. 5000)"
                   name="amount"
                   onchange={handleChange}
-                  value={Info.amount}
+                  value={Info?.amount}
                 />
               </div>
               <div className="income source flex flex-col gap-y-4">
@@ -145,14 +153,15 @@ const AddModal = ({ isOpen, close, type }) => {
                   placeholder=""
                   onchange={handleChange}
                   name="date"
-                  value={Info.date}
+                  value={Info?.date}
                 />
               </div>
               <button
-                className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold"
+                className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold w-25  flex justify-center"
                 onClick={() => addIncome()}
               >
-                Add {type}
+                {loading ? <Loader size={14}/>: `Add ${type}`}
+                
               </button>
             </div>
           </div>

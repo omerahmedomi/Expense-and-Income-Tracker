@@ -19,7 +19,7 @@ import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import { UserContext } from "../context/UserContext";
 
-const AddModal = ({ isOpen, close, type }) => {
+const AddModal = ({ isOpen, close, type,loadData }) => {
   const [isEmojiOpen, setIsEmojiOpen] = useState(false);
   const [emoji, setEmoji] = useState(null);
   const [Info, setInfo] = useState({
@@ -65,6 +65,7 @@ const AddModal = ({ isOpen, close, type }) => {
       });
       close();
       console.log(result);
+      loadData()
       toast.success(`${type} added successfully`);
     } catch (error) {
       console.log(error);

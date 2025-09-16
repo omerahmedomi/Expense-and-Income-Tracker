@@ -1,16 +1,19 @@
 import Income from "../model/income.model.js";
 
-
-
 export const addIncome = async (req, res, next) => {
   try {
-    const {source,amount,emoji,date,user} = req.body.data
+    const { source, amount, emoji, date, user } = req.body.data;
 
-    console.log(source,amount,emoji,date,user)
-    const income = await Income.create({source,amount,emoji,date,userId:user._id})
+    console.log(source, amount, emoji, date, user);
+    const income = await Income.create({
+      source,
+      amount,
+      emoji,
+      date,
+      userId: user._id,
+    });
 
-    res.status(201).send({message:"Income added successfully",income})
-    
+    res.status(201).send({ message: "Income added successfully", income });
 
     // console.log(income)
   } catch (error) {
@@ -18,5 +21,17 @@ export const addIncome = async (req, res, next) => {
     console.log(error);
   }
 };
-export const getAllIncome = () => {};
+export const getAllIncome = async (req, res, next) => {
+  try {
+    console.log(req.user);
+    const userIncomes = await Income.find({userId:req.user._id}).sort({ date: -1 });
+
+    res
+      .status(200)
+      .send({ message: "User incomes fetched successfully", userIncomes });
+  } catch (error) {
+    next(error);
+    console.log();
+  }
+};
 export const deleteIncome = () => {};

@@ -6,7 +6,7 @@ import Header from '../components/Header';
 
 
 const Expense = () => {
-useUserAuth()
+// useUserAuth()
 
   const [isModalOpen,setIsModalOpen] = useState(false)
   return (

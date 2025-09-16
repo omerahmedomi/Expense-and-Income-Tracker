@@ -5,7 +5,7 @@ import protect from './../middlewares/auth.middleware.js';
 const incomeRoutes = Router()
 
 incomeRoutes.post('/add',protect,addIncome)
-incomeRoutes.get('/get',getAllIncome)
+incomeRoutes.get('/get',protect,getAllIncome)
 incomeRoutes.delete('/:id',deleteIncome)
 
 

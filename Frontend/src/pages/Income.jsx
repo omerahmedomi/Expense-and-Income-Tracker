@@ -1,13 +1,39 @@
-import { Download, Plus } from "lucide-react";
+import { Download, Loader, Plus } from "lucide-react";
 import React, { useState } from "react";
 import AddModal from "../components/AddModal";
 import useUserAuth from "../hooks/useUserAuth";
 import Header from "../components/Header";
 import Transacton from "../components/Transacton";
+import axiosInstance from "../utils/axiosInstance";
+import { API_PATHS } from "../utils/apiPaths";
+import { useEffect } from "react";
 
 const Income = () => {
   useUserAuth();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [incomes, setIncomes] = useState([]);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isLoading,setIsLoading] = useState(false)
+      const fetchIncome = async () => {
+    try {
+      setIsLoading(true)
+      const response = await axiosInstance.get(API_PATHS.INCOME.GET_ALL_INCOME);
+      console.log(response);
+      setIncomes(response.data.userIncomes);
+      console.log(incomes);
+    } catch (error) {
+      console.log(error);
+    } finally{
+      setIsLoading(false)
+    }
+  };
+
+  useEffect(() => {
+    fetchIncome();
+  }, []);
+
+
+
   return (
     <>
       <Header />
@@ -37,15 +63,23 @@ const Income = () => {
                 Download
               </button>
             </div>
-            <div className="income-trasactions mt-2 space-y-2">
-              <Transacton type={"Income"} />
-              <Transacton type={"Income"} />
+            <div className="income-trasactions mt-2 space-y-2 ">
+              {isLoading ? (
+                <Loader className="mx-auto" />
+              ) : (
+                <div className="md:grid grid-cols-2 gap-3">
+                  {incomes.map((income, index) => (
+                    <Transacton key={index} type={"Income"} data={income} />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <AddModal
             isOpen={isModalOpen}
             close={() => setIsModalOpen(false)}
             type="Income"
+            loadData={fetchIncome}
           />
         </div>
       </div>

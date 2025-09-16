@@ -15,7 +15,7 @@ import useUserAuth from "../hooks/useUserAuth";
 import Transacton from "../components/Transacton";
 
 const Dashboard = () => {
-  useUserAuth()
+  // useUserAuth()
   
   return (
     <>

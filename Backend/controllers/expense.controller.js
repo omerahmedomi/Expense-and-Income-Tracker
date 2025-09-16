@@ -36,7 +36,20 @@ export const getAllExpense = async (req, res, next) => {
     console.log();
   }
 };
-export const deleteExpense =()=>{
+export const deleteExpense = async (req,res,next)=>{
+
+ try {
+   const { id } = req.params;
+   const deletedExpense = await Expense.findByIdAndDelete(id,{new:true})
+   res
+     .status(200)
+     .send({ message: "Expense deleted successfully", deletedExpense });
+ } catch (error) {
+   console.log(error);
+   next(error);
+ }
+
+ 
 
     
 }

@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 
-
-const expenseSchema = mongoose.Schema({
+const expenseSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
@@ -13,6 +12,6 @@ const expenseSchema = mongoose.Schema({
   date: { type: Date, default: Date.now },
 });
 
-const Expense = mongoose.model('Expense',expenseSchema)
+const Expense = mongoose.model("Expense", expenseSchema);
 
 export default Expense;

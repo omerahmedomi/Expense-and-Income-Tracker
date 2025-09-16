@@ -6,7 +6,7 @@ const incomeRoutes = Router()
 
 incomeRoutes.post('/add',protect,addIncome)
 incomeRoutes.get('/get',protect,getAllIncome)
-incomeRoutes.delete('/:id',deleteIncome)
+incomeRoutes.delete('/:id',protect,deleteIncome)
 
 
 

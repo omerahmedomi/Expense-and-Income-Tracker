@@ -68,7 +68,7 @@ const Expense = () => {
               ) : (
                 <div className="md:grid grid-cols-2 gap-3">
                   {expenses?.map((expense, index) => (
-                    <Transacton key={index} type={"Expense"} data={expense} />
+                    <Transacton key={index} type={"Expense"} data={expense} loadData={fetchExpense} />
                   ))}
                 </div>
               )}

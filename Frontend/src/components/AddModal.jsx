@@ -19,7 +19,7 @@ import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import { UserContext } from "../context/UserContext";
 
-const AddModal = ({ isOpen, close, type,loadData }) => {
+const AddModal = ({ isOpen, close, type, loadData }) => {
   const [isEmojiOpen, setIsEmojiOpen] = useState(false);
   const [emoji, setEmoji] = useState(null);
   const [Info, setInfo] = useState({
@@ -28,7 +28,7 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
     date: null,
     category: null,
   });
-  const [loading,setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   const { user } = useContext(UserContext);
 
@@ -59,21 +59,25 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
     }
 
     try {
-      setLoading(true)
-      const result = await axiosInstance.post(type == 'Income' ?  API_PATHS.INCOME.ADD_INCOME : API_PATHS.EXPENSE.ADD_EXPENSE, {
-        data: { ...Info, emoji, user },
-      });
+      setLoading(true);
+      const result = await axiosInstance.post(
+        type == "Income"
+          ? API_PATHS.INCOME.ADD_INCOME
+          : API_PATHS.EXPENSE.ADD_EXPENSE,
+        {
+          data: { ...Info, emoji, user },
+        }
+      );
       close();
       console.log(result);
-      loadData()
-      toast.success(`${type} added successfully`);
+      loadData();
+      toast.success(`${type} added successfully`, { duration: 3000 });
     } catch (error) {
       console.log(error);
-    }finally{
-      setLoading(false)
-      setInfo(null)
+    } finally {
+      setLoading(false);
+      setInfo(null);
     }
-    
   }
   return (
     <>
@@ -112,7 +116,6 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
                         onEmojiClick={(emojiObject) =>
                           setEmoji(emojiObject.emoji)
                         }
-                       
                       />
                       <XCircle
                         className="absolute -top-2.5 -right-2.5 z-40 bg-white text-gray-400 hover:text-gray-500 cursor-pointer transition"
@@ -131,9 +134,7 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
                   placeholder={`${type} ${
                     type == "Income" ? "Source" : "Category"
                   } (e.g. ${type == "Income" ? "Salary" : "Food"})`}
-                  value={
-                    type == "Income" ? Info?.source : Info?.category
-                  }
+                  value={type == "Income" ? Info?.source : Info?.category}
                   name={type == "Income" ? "source" : "category"}
                   onchange={handleChange}
                 />
@@ -162,8 +163,7 @@ const AddModal = ({ isOpen, close, type,loadData }) => {
                 className="px-4 py-2 rounded-md bg-purple-600 text-white self-end text-xs font-semibold w-28  flex justify-center"
                 onClick={() => addIncome()}
               >
-                {loading ? <Loader size={14}/>: `Add ${type}`}
-                
+                {loading ? <Loader size={14} /> : `Add ${type}`}
               </button>
             </div>
           </div>

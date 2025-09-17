@@ -14,7 +14,9 @@ const Transacton = ({ type, where, data ,loadData}) => {
       console.log(response)
       loadData()
 
-      toast.success(`${type} delete successfully`)
+      toast.success(`${type} delete successfully`,{
+        duration:3000
+      })
       
     }catch(error){
       console.log(error);
@@ -25,7 +27,11 @@ const Transacton = ({ type, where, data ,loadData}) => {
     <div className=" flex justify-between hover:bg-gray-200 transition-colors duration-200 w-full p-3 rounded-md group">
       <div className="icon-and-source-wrapper flex items-center gap-x-4">
         <div className="icon rounded-full bg-blue-50 p-3 ">
-          {data?.emoji || <ForkKnife size={20} className=" " />}
+          {
+            <span className="text-xl">
+              {data?.emoji || <ForkKnife size={20} className=" " />}
+            </span>
+          }
         </div>
         <div className="source text-sm font-semibold">
           {" "}
@@ -39,7 +45,7 @@ const Transacton = ({ type, where, data ,loadData}) => {
             where == "dashboard" && "hidden"
           } `}
         >
-          <Trash2 size={17} onClick={deleteTransaction}/>
+          <Trash2 size={17} onClick={deleteTransaction} />
         </button>
         <div
           className={`trend flex items-center  rounded-md px-3 py-1.5 gap-x-2  ${
@@ -55,7 +61,7 @@ const Transacton = ({ type, where, data ,loadData}) => {
           </div>
           <span>
             {type == "Income" ? (
-              <TrendingUp size={16}  />
+              <TrendingUp size={16} />
             ) : (
               <TrendingDown size={16} />
             )}

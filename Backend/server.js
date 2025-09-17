@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.routes.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
 import incomeRoutes from "./routes/income.routes.js";
 import expenseRoutes from "./routes/expense.routes.js";
+import dashboardRoutes from "./routes/dashboard.routes.js";
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use(express.json());
 app.use('/api/v1/auth',authRoutes)
 app.use('/api/v1/income',incomeRoutes)
 app.use('/api/v1/expense',expenseRoutes)
+app.use('/api/v1/dashboard',dashboardRoutes)
 
 
 app.use(errorMiddleware)

@@ -6,6 +6,9 @@ export const API_PATHS = {
     LOGIN: "/api/v1/auth/login",
     GET_USER_INFO: "/api/v1/auth/getUser",
   },
+  DASHBOARD: {
+    GET_DATA: "/api/v1/dashboard",
+  },
   INCOME: {
     ADD_INCOME: "/api/v1/income/add",
     GET_ALL_INCOME: "/api/v1/income/get",

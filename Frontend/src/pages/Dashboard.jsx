@@ -17,6 +17,7 @@ import Transacton from "../components/Transacton";
 import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import { Capitalize } from "../utils/helper";
+import { NavLink } from "react-router-dom";
 
 const Dashboard = () => {
   // useUserAuth()
@@ -103,14 +104,14 @@ const Dashboard = () => {
                 <div className="flex justify-between">
                   <p className="text-lg">Recent Transactions</p>
                   <div className="space-x-2 flex items-center">
-                    <button className=" border border-blue-50 bg-purple-50 rounded-lg px-2  min-[400px]:px-4 py-1 text-xs hover:text-purple-500 transition flex items-center gap-x-1 cursor-pointer ">
+                    <NavLink to={'/income'} className=" border border-blue-50 bg-purple-50 rounded-lg px-2  min-[400px]:px-4 py-1 text-xs hover:text-purple-500 transition flex items-center gap-x-1 cursor-pointer ">
                       Income
                       <DollarSign size={15} />
-                    </button>
-                    <button className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+                    </NavLink>
+                    <NavLink  to={'/expense'} className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
                       Expense
                       <ShoppingCart size={15} />
-                    </button>
+                    </NavLink>
                   </div>
                 </div>
                 <div className="space-y-2 mt-2">

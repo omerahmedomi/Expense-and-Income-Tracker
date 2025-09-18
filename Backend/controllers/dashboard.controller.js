@@ -5,7 +5,10 @@ export const getDashboardData = async (req, res, next) => {
   try {
     let totalIncome = 0;
     let totalExpense = 0;
-
+    // let recentIncomes ;
+    // let recentExpensess ;
+    let recentTransactions;
+    // Total Income Calculation
     const incomes = await Income.find({ userId: req.user.id }).select("amount");
 
     incomes.map((income) => {
@@ -13,7 +16,7 @@ export const getDashboardData = async (req, res, next) => {
     });
     console.log(incomes);
     console.log(totalIncome);
-
+    // Total Expense Calculation
     const expenses = await Expense.find({ userId: req.user.id }).select(
       "amount"
     );
@@ -23,10 +26,31 @@ export const getDashboardData = async (req, res, next) => {
     });
     console.log(totalExpense);
 
-    res.status(200).send({message:"Dashboard data fetched successfully",data:{
+    // Recent Income Calculation.
+
+    const recentIncomes = await Income.find({ userId: req.user.id })
+      .sort({ date: -1 })
+      .limit(4);
+
+    // Recent Transaction calculations.
+
+    const recentExpenses = await Expense.find({ userId: req.user.id })
+      .sort({
+        date: -1,
+      })
+      .limit(4);
+
+      
+
+    res.status(200).send({
+      message: "Dashboard data fetched successfully",
+      data: {
         totalIncome,
-        totalExpense
-    }});
+        totalExpense,
+        recentIncomes,
+        recentExpenses
+      },
+    });
   } catch (error) {
     next(error);
     console.log(error);

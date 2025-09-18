@@ -19,26 +19,25 @@ import { API_PATHS } from "../utils/apiPaths";
 
 const Dashboard = () => {
   // useUserAuth()
-  const [data,setData] = useState({})
-  const [loading,setLoading] =  useState(true)
-  const fetchDashboardData =async () =>{
-
+  const [data, setData] = useState({});
+  const [loading, setLoading] = useState(true);
+  const fetchDashboardData = async () => {
     try {
-     
-      const response = await axiosInstance.get(API_PATHS.DASHBOARD.GET_DATA)
-console.log(response)
-      setData(response.data.data)
-      console.log(data)
+      const response = await axiosInstance.get(API_PATHS.DASHBOARD.GET_DATA);
+      console.log(response);
+      setData(response.data.data);
+      console.log(data);
     } catch (error) {
-      console.log(error)
-    }finally{
-      setLoading(false)
+      console.log(error);
+    } finally {
+      setLoading(false);
     }
-  }
+  };
   useEffect(() => {
-    fetchDashboardData()
+    fetchDashboardData();
+    console.log(data);
   }, []);
-  // if(loading){ 
+  // if(loading){
   //   return <div><Loader/></div>
   // }
 
@@ -61,7 +60,11 @@ console.log(response)
                 <div className="space-y-1">
                   <h3 className=" text-sm text-gray-500">Total Balance</h3>
                   <p className=" text-[22px] ">
-                    USD {data.totalIncome - data.totalExpense}
+                    USD{" "}
+                    {(data.totalIncome - data.totalExpense).toLocaleString(
+                      "en",
+                      { useGrouping: true }
+                    )}
                   </p>
                 </div>
               </div>
@@ -71,7 +74,12 @@ console.log(response)
                 </span>
                 <div className="space-y-1">
                   <h3 className=" text-sm text-gray-500">Total Income</h3>
-                  <p className=" text-[22px]">USD {data.totalIncome}</p>
+                  <p className=" text-[22px]">
+                    USD{" "}
+                    {data.totalIncome.toLocaleString("en", {
+                      useGrouping: true,
+                    })}
+                  </p>
                 </div>
               </div>
               <div className="total-balance flex items-center gap-x-6 px-6 py-6 rounded-2xl shadow border border-blue-50">
@@ -80,7 +88,12 @@ console.log(response)
                 </span>
                 <div className="space-y-1">
                   <h3 className=" text-sm text-gray-500">Total Expense</h3>
-                  <p className=" text-[22px]">USD {data.totalExpense}</p>
+                  <p className=" text-[22px]">
+                    USD{" "}
+                    {data.totalExpense.toLocaleString("en", {
+                      useGrouping: true,
+                    })}
+                  </p>
                 </div>
               </div>
             </div>
@@ -116,8 +129,13 @@ console.log(response)
                   </button>
                 </div>
                 <div className="space-y-2 mt-2">
-                  <Transacton where={"dashboard"} />
-                  <Transacton where={"dashboard"} />
+                  {data.recentExpenses.map((transaction) => (
+                    <Transacton
+                      where={"dashboard"}
+                      data={transaction}
+                      type="Expense"
+                    />
+                  ))}
                 </div>
               </div>
               <div className="last-30-expense px-6 py-6 h-100 rounded-2xl shadow border border-blue-50">
@@ -132,8 +150,16 @@ console.log(response)
                   </button>
                 </div>
                 <div className="space-y-2 mt-2">
-                  <Transacton where={"dashboard"} />
-                  <Transacton where={"dashboard"} />
+                  {/* <Transacton where={"dashboard"} />
+                  <Transacton where={"dashboard"} /> */}
+
+                  {data.recentIncomes.map((transaction) => (
+                    <Transacton
+                      where={"dashboard"}
+                      data={transaction}
+                      type="Income"
+                    />
+                  ))}
                 </div>
               </div>
               <div className="last-60-income px-6 py-6 h-100 rounded-2xl shadow border border-blue-50 ">

@@ -16,6 +16,7 @@ import useUserAuth from "../hooks/useUserAuth";
 import Transacton from "../components/Transacton";
 import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
+import { Capitalize } from "../utils/helper";
 
 const Dashboard = () => {
   // useUserAuth()
@@ -113,8 +114,9 @@ const Dashboard = () => {
                   </div>
                 </div>
                 <div className="space-y-2 mt-2">
-                  <Transacton where={"dashboard"} />
-                  <Transacton where={"dashboard"} />
+                  {data.recentTransactions.map((transaction)=>(
+                    <Transacton where={'dashboard'} data={transaction} type={Capitalize(transaction.type)}/>
+                  ))}
                 </div>
               </div>
               <div className="finance-overview h-100 px-6 py-6 rounded-2xl shadow border border-blue-50">

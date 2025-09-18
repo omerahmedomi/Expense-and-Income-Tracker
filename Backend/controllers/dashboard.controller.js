@@ -7,7 +7,7 @@ export const getDashboardData = async (req, res, next) => {
     let totalExpense = 0;
     // let recentIncomes ;
     // let recentExpensess ;
-    let recentTransactions;
+    // let recentTransactions;
     // Total Income Calculation
     const incomes = await Income.find({ userId: req.user.id }).select("amount");
 
@@ -32,13 +32,24 @@ export const getDashboardData = async (req, res, next) => {
       .sort({ date: -1 })
       .limit(4);
 
-    // Recent Transaction calculations.
+    // Recent Expense calculations.
 
     const recentExpenses = await Expense.find({ userId: req.user.id })
       .sort({
         date: -1,
       })
       .limit(4);
+
+      // Recent transaction calculation .
+
+      const recentTransactions = [
+        ...recentIncomes.map((i) => ({ ...i.toObject(), type: "income" })),
+        ...recentExpenses.map((e) => ({ ...e.toObject(), type: "expense" })),
+      ]
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, 4);
+
+
 
       
 
@@ -48,7 +59,8 @@ export const getDashboardData = async (req, res, next) => {
         totalIncome,
         totalExpense,
         recentIncomes,
-        recentExpenses
+        recentExpenses,
+        recentTransactions
       },
     });
   } catch (error) {

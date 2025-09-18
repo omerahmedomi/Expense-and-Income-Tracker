@@ -14,7 +14,7 @@ const Transacton = ({ type, where, data ,loadData}) => {
       console.log(response)
       loadData()
 
-      toast.success(`${type} delete successfully`,{
+      toast.success(`${type} deleted successfully`,{
         duration:3000
       })
       
@@ -56,7 +56,7 @@ const Transacton = ({ type, where, data ,loadData}) => {
         >
           <div>
             <p className="font-semibold">
-              {type == "Income" ? "+" : "-"} USD {data?.amount}
+              {type == "Income" ? "+" : "-"} USD {(data?.amount).toLocaleString('en',{useGrouping:true})}
             </p>
           </div>
           <span>

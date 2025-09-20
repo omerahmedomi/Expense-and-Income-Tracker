@@ -135,7 +135,6 @@ const Dashboard = () => {
                 <p className="text-lg">Finance Overview</p>
                 <CustomPieChart
                   colors={["purple", "orange", "red"]}
-                  
                   data={[
                     {
                       name: "Total Balance",
@@ -196,6 +195,13 @@ const Dashboard = () => {
               </div>
               <div className="last-60-income px-6 py-6 h-100 rounded-2xl shadow border border-blue-50 ">
                 <p className="text-lg">Last 60 Days Income </p>
+                <CustomPieChart
+                 colors={["green", "orange", "red"]}
+                  data={(data.last60DaysIncome || []).map((i) => ({
+                    name: i.source,
+                    amount: i.amount,
+                  }))}
+                />
               </div>
             </div>
           </>

@@ -49,6 +49,13 @@ export const getDashboardData = async (req, res, next) => {
         .sort((a, b) => new Date(b.date) - new Date(a.date))
         .slice(0, 4);
 
+        // Last 60 Days Income
+
+        const sixtyDaysAgo = new Date()
+        sixtyDaysAgo.setDate(sixtyDaysAgo.getDate()- 60)
+
+        const last60DaysIncome = await Income.find({date:{$gte:sixtyDaysAgo} })
+
 
 
       
@@ -60,7 +67,8 @@ export const getDashboardData = async (req, res, next) => {
         totalExpense,
         recentIncomes,
         recentExpenses,
-        recentTransactions
+        recentTransactions,
+        last60DaysIncome
       },
     });
   } catch (error) {

@@ -18,6 +18,7 @@ import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import { Capitalize } from "../utils/helper";
 import { NavLink } from "react-router-dom";
+import CustomPieChart from "../components/Charts/CustomPieChart";
 
 const Dashboard = () => {
   // useUserAuth()
@@ -63,7 +64,7 @@ const Dashboard = () => {
                   <h3 className=" text-sm text-gray-500">Total Balance</h3>
                   <p className=" text-[22px] ">
                     USD{" "}
-                    {(data.totalIncome - data.totalExpense).toLocaleString(
+                    {(data?.totalIncome - data?.totalExpense).toLocaleString(
                       "en",
                       { useGrouping: true }
                     )}
@@ -78,7 +79,7 @@ const Dashboard = () => {
                   <h3 className=" text-sm text-gray-500">Total Income</h3>
                   <p className=" text-[22px]">
                     USD{" "}
-                    {data.totalIncome.toLocaleString("en", {
+                    {data?.totalIncome.toLocaleString("en", {
                       useGrouping: true,
                     })}
                   </p>
@@ -92,7 +93,7 @@ const Dashboard = () => {
                   <h3 className=" text-sm text-gray-500">Total Expense</h3>
                   <p className=" text-[22px]">
                     USD{" "}
-                    {data.totalExpense.toLocaleString("en", {
+                    {data?.totalExpense.toLocaleString("en", {
                       useGrouping: true,
                     })}
                   </p>
@@ -104,24 +105,52 @@ const Dashboard = () => {
                 <div className="flex justify-between">
                   <p className="text-lg">Recent Transactions</p>
                   <div className="space-x-2 flex items-center">
-                    <NavLink to={'/income'} className=" border border-blue-50 bg-purple-50 rounded-lg px-2  min-[400px]:px-4 py-1 text-xs hover:text-purple-500 transition flex items-center gap-x-1 cursor-pointer ">
+                    <NavLink
+                      to={"/income"}
+                      className=" border border-blue-50 bg-purple-50 rounded-lg px-2  min-[400px]:px-4 py-1 text-xs hover:text-purple-500 transition flex items-center gap-x-1 cursor-pointer "
+                    >
                       Income
                       <DollarSign size={15} />
                     </NavLink>
-                    <NavLink  to={'/expense'} className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+                    <NavLink
+                      to={"/expense"}
+                      className="border border-blue-50 bg-purple-50 rounded-lg px-2 min-[400px]:px-4 py-1 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer"
+                    >
                       Expense
                       <ShoppingCart size={15} />
                     </NavLink>
                   </div>
                 </div>
                 <div className="space-y-2 mt-2">
-                  {data.recentTransactions.map((transaction)=>(
-                    <Transacton where={'dashboard'} data={transaction} type={Capitalize(transaction.type)}/>
+                  {data.recentTransactions.map((transaction) => (
+                    <Transacton
+                      where={"dashboard"}
+                      data={transaction}
+                      type={Capitalize(transaction.type)}
+                    />
                   ))}
                 </div>
               </div>
               <div className="finance-overview h-100 px-6 py-6 rounded-2xl shadow border border-blue-50">
                 <p className="text-lg">Finance Overview</p>
+                <CustomPieChart
+                  colors={["purple", "orange", "red"]}
+                  
+                  data={[
+                    {
+                      name: "Total Balance",
+                      amount: data.totalIncome - data.totalExpense,
+                    },
+                    {
+                      name: "Total Income",
+                      amount: data.totalIncome,
+                    },
+                    {
+                      name: "Total Expense",
+                      amount: data.totalExpense,
+                    },
+                  ]}
+                />
               </div>
               <div className="expense-transactions px-6 py-6 rounded-2xl shadow border border-blue-50 space-y-7 ">
                 <div className="flex justify-between items-start">

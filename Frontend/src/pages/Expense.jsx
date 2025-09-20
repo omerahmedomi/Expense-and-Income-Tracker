@@ -8,7 +8,7 @@ import { API_PATHS } from "../utils/apiPaths";
 import Transacton from "../components/Transacton";
 
 const Expense = () => {
-  // useUserAuth()
+  useUserAuth()
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);

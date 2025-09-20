@@ -24,7 +24,7 @@ const Transacton = ({ type, where, data ,loadData}) => {
     }
   };
   return (
-    <div className=" flex justify-between hover:bg-gray-200 transition-colors duration-200 w-full p-3 rounded-md group">
+    <div className=" flex justify-between hover:bg-gray-200 transition-colors duration-200 w-full p-3 rounded-md group gap-x-5">
       <div className="icon-and-source-wrapper flex items-center gap-x-4">
         <div className="icon rounded-full bg-blue-50 p-3 ">
           {
@@ -56,7 +56,7 @@ const Transacton = ({ type, where, data ,loadData}) => {
         >
           <div>
             <p className="font-semibold">
-              {type == "Income" ? "+" : "-"} USD {(data?.amount).toLocaleString('en',{useGrouping:true})}
+              {type == "Income" ? "+" : "-"} USD {(data.amount)?.toLocaleString('en',{useGrouping:true})}
             </p>
           </div>
           <span>

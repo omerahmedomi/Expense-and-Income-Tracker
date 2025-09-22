@@ -173,7 +173,7 @@ const Dashboard = () => {
               </div>
               <div className="last-30-expense px-6 py-6 h-100 rounded-2xl shadow border border-blue-50">
                 <p className="text-lg">Last 30 Days Expenses </p>
-                <CustomBarChart data={data.last30DaysExpense.map((expense,index)=>({
+                <CustomBarChart  data={data.last30DaysExpense.map((expense,index)=>({
                   ...expense,month:moment().month(expense.date).format('MMM')
                 }))}/>
               </div>

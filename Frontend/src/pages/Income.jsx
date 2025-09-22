@@ -8,6 +8,7 @@ import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import { useEffect } from "react";
 import CustomBarChart from "../components/Charts/CustomBarChart";
+import moment from "moment";
 
 const Income = () => {
   useUserAuth();
@@ -58,7 +59,12 @@ const Income = () => {
             </div>
 
             <div className="h-80 mt-5">
-              <CustomBarChart data={incomes} />
+              <CustomBarChart
+                data={incomes.map((i) => ({
+                  ...i,
+                  month: moment().month(i.date).format("MMM"),
+                }))}
+              />
             </div>
           </div>
           <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">

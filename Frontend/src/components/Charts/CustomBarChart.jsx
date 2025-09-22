@@ -18,8 +18,9 @@ const CustomBarChart = ({ data }) => {
       <BarChart data={data}>
         <CartesianGrid stroke="none" />
         <XAxis
+        key={data._id}
           // dataKey="month"
-          // dataKey={''}
+         
           tick={{ fontSize: 12, fill: "#555" }}
           stroke="none"
         />

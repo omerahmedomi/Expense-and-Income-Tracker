@@ -19,6 +19,8 @@ import { API_PATHS } from "../utils/apiPaths";
 import { Capitalize } from "../utils/helper";
 import { NavLink } from "react-router-dom";
 import CustomPieChart from "../components/Charts/CustomPieChart";
+import CustomBarChart from "../components/Charts/CustomBarChart";
+import moment from "moment";
 
 const Dashboard = () => {
   // useUserAuth()
@@ -171,6 +173,9 @@ const Dashboard = () => {
               </div>
               <div className="last-30-expense px-6 py-6 h-100 rounded-2xl shadow border border-blue-50">
                 <p className="text-lg">Last 30 Days Expenses </p>
+                <CustomBarChart data={data.last30DaysExpense.map((expense,index)=>({
+                  ...expense,month:moment().month(expense.date).format('MMM')
+                }))}/>
               </div>
               <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 space-y-7">
                 <div className="flex justify-between items-start">

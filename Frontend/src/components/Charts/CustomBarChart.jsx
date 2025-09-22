@@ -14,11 +14,12 @@ import CustomBarChartTooltip from "./CustomBarChartTooltip";
 const CustomBarChart = ({ data }) => {
   console.log("Data from Bar", data);
   return (
-    <ResponsiveContainer width={"100%"} height={"90%"}>
+    <ResponsiveContainer width={"100%"} height={"100%"}>
       <BarChart data={data}>
         <CartesianGrid stroke="none" />
         <XAxis
           // dataKey="month"
+          // dataKey={''}
           tick={{ fontSize: 12, fill: "#555" }}
           stroke="none"
         />

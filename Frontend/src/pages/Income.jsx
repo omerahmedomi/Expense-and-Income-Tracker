@@ -7,24 +7,25 @@ import Transacton from "../components/Transacton";
 import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import { useEffect } from "react";
+import CustomBarChart from "../components/Charts/CustomBarChart";
 
 const Income = () => {
   useUserAuth();
 
   const [incomes, setIncomes] = useState([]);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isLoading,setIsLoading] = useState(false)
-      const fetchIncome = async () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const fetchIncome = async () => {
     try {
-      setIsLoading(true)
+      setIsLoading(true);
       const response = await axiosInstance.get(API_PATHS.INCOME.GET_ALL_INCOME);
       console.log(response);
       setIncomes(response.data.userIncomes);
       console.log(incomes);
     } catch (error) {
       console.log(error);
-    } finally{
-      setIsLoading(false)
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -32,28 +33,33 @@ const Income = () => {
     fetchIncome();
   }, []);
 
-
-
   return (
     <>
       <Header />
       <div className=" min-[1105px]:ml-64 contents-wrapper px-5 py-6 space-y-6">
         <div className="space-y-6">
-          <div className="income px-6 py-6 rounded-2xl shadow border border-blue-50 flex justify-between items-center">
-            <div className="space-y-2">
-              <h3 className="text-lg leading-5">Income Overview </h3>
-              <p className="text-xs">
-                {" "}
-                Track your earnings overtime and analyze your incomes with ease.{" "}
-              </p>
+          <div className="income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+            <div className="flex justify-between items-center">
+              <div className="space-y-2">
+                <h3 className="text-lg leading-5">Income Overview </h3>
+                <p className="text-xs">
+                  {" "}
+                  Track your earnings overtime and analyze your incomes with
+                  ease.{" "}
+                </p>
+              </div>
+              <button
+                className="border border-blue-200 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center text-nowrap gap-x-2 text-purple-800 hover:text-purple-950 duration-300 transition cursor-pointer font-semibold hover:bg-purple-100"
+                onClick={() => setIsModalOpen(true)}
+              >
+                <Plus size={15} />
+                <p className="">Add Income</p>
+              </button>
             </div>
-            <button
-              className="border border-blue-200 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center text-nowrap gap-x-2 text-purple-800 hover:text-purple-950 duration-300 transition cursor-pointer font-semibold hover:bg-purple-100"
-              onClick={() => setIsModalOpen(true)}
-            >
-              <Plus size={15} />
-              <p className="">Add Income</p>
-            </button>
+
+            <div className="h-80 mt-5">
+              <CustomBarChart data={incomes} />
+            </div>
           </div>
           <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
             <div className="flex justify-between items-start">
@@ -69,7 +75,12 @@ const Income = () => {
               ) : (
                 <div className="md:grid grid-cols-2 gap-3">
                   {incomes?.map((income, index) => (
-                    <Transacton key={index} type={"Income"} data={income} loadData={fetchIncome} />
+                    <Transacton
+                      key={index}
+                      type={"Income"}
+                      data={income}
+                      loadData={fetchIncome}
+                    />
                   ))}
                 </div>
               )}

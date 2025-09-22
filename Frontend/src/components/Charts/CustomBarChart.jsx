@@ -18,12 +18,12 @@ const CustomBarChart = ({ data }) => {
       <BarChart data={data}>
         <CartesianGrid stroke="none" />
         <XAxis
-          dataKey="month"
+          // dataKey="month"
           tick={{ fontSize: 12, fill: "#555" }}
           stroke="none"
         />
         <YAxis tick={{ fontSize: 12, fill: "#555" }} stroke="none" />
-        <Tooltip content={CustomBarChartTooltip} />
+        <Tooltip content={<CustomBarChartTooltip/>} />
         <Bar
           dataKey={"amount"}
           className="fill-purple-400 "

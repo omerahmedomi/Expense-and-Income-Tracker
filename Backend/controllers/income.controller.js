@@ -49,3 +49,7 @@ export const deleteIncome = async (req, res, next) => {
     next(error);
   }
 };
+
+export const downloadIncomeExcel = async () =>{
+
+}

@@ -53,3 +53,7 @@ export const deleteExpense = async (req,res,next)=>{
 
     
 }
+
+export const downloadExpenseExcel = async() =>{
+
+}

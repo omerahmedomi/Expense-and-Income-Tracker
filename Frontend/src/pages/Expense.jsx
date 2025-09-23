@@ -55,7 +55,7 @@ const Expense = () => {
                 <p className="">Add Expense</p>
               </button>
             </div>
-            <div className="h-150">
+            <div className="h-fit mt-5">
               <CustomLineChart data={expenses} />
             </div>
           </div>

@@ -46,12 +46,14 @@ const CustomLineChart = ({ data }) => {
           />
           <YAxis tick={{ fontSize: 12, fill: "#555" }} stroke="none" />
           <Area
+          type={'monotone'}
             dataKey={"amount"}
             stroke="#875cf5"
             strokeWidth={3}
+            fill="url(#expenseGradient)"
             dot={{ r: 3, fill: "#ab8df8" }}
           />
-          <Tooltip content={customTooltip}/>
+          <Tooltip content={customTooltip} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

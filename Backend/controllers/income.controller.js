@@ -25,7 +25,7 @@ export const getAllIncome = async (req, res, next) => {
   try {
     console.log(req.user);
     const userIncomes = await Income.find({ userId: req.user._id }).sort({
-      date: -1,
+      date: 1,
     });
 
     res

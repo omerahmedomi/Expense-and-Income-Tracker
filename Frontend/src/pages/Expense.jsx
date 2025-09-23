@@ -6,6 +6,7 @@ import Header from "../components/Header";
 import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import Transacton from "../components/Transacton";
+import CustomLineChart from "../components/Charts/CustomLineChart";
 
 const Expense = () => {
   useUserAuth()
@@ -35,23 +36,28 @@ const Expense = () => {
       <Header />
       <div className=" min-[1105px]:ml-64 contents-wrapper px-5 py-6 space-y-6">
         <div className="space-y-6 ">
-          <div className="income px-6 py-6 rounded-2xl shadow border border-blue-50  flex justify-between items-center">
-            <div className="space-y-2">
-              <h3 className="text-lg leading-5">ExpenseOverview </h3>
-              <p className="text-xs">
-                {" "}
-                Track your expenses and manage your budget with ease
-              </p>
+          <div className="income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
+            <div className=" flex justify-between items-center">
+              <div className="space-y-2">
+                <h3 className="text-lg leading-5">ExpenseOverview </h3>
+                <p className="text-xs">
+                  {" "}
+                  Track your expenses and manage your budget with ease
+                </p>
+              </div>
+              <button
+                className="border border-blue-200 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center text-nowrap gap-x-2 text-purple-800 hover:text-purple-950 duration-300 transition cursor-pointer font-semibold hover:bg-purple-100 "
+                onClick={() => {
+                  setIsModalOpen(true);
+                }}
+              >
+                <Plus size={15} />
+                <p className="">Add Expense</p>
+              </button>
             </div>
-            <button
-              className="border border-blue-200 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center text-nowrap gap-x-2 text-purple-800 hover:text-purple-950 duration-300 transition cursor-pointer font-semibold hover:bg-purple-100 "
-              onClick={() => {
-                setIsModalOpen(true);
-              }}
-            >
-              <Plus size={15} />
-              <p className="">Add Expense</p>
-            </button>
+            <div className="h-150">
+              <CustomLineChart data={expenses} />
+            </div>
           </div>
           <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
             <div className="flex justify-between items-start">
@@ -68,7 +74,12 @@ const Expense = () => {
               ) : (
                 <div className="md:grid grid-cols-2 gap-3">
                   {expenses?.map((expense, index) => (
-                    <Transacton key={index} type={"Expense"} data={expense} loadData={fetchExpense} />
+                    <Transacton
+                      key={index}
+                      type={"Expense"}
+                      data={expense}
+                      loadData={fetchExpense}
+                    />
                   ))}
                 </div>
               )}

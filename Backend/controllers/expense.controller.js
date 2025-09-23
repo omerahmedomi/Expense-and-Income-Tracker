@@ -25,7 +25,7 @@ export const getAllExpense = async (req, res, next) => {
   try {
     console.log(req.user);
     const userExpenses = await Expense.find({ userId: req.user._id }).sort({
-      date: -1,
+      date: 1,
     });
 
     res

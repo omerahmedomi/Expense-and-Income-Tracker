@@ -7,6 +7,7 @@ import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 import Transacton from "../components/Transacton";
 import CustomLineChart from "../components/Charts/CustomLineChart";
+import toast from "react-hot-toast";
 
 const Expense = () => {
   useUserAuth()
@@ -27,6 +28,33 @@ const Expense = () => {
       setIsLoading(false);
     }
   };
+
+async function downloadExpenseData() {
+  try {
+    const response = await axiosInstance.get(API_PATHS.EXPENSE.DOWNLOAD_EXPENSE, {
+      responseType: "blob", 
+    });
+
+   
+    const url = window.URL.createObjectURL(
+      new Blob([response.data], { type: response.data.type })
+    );
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "expense_details.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    link.parentNode.removeChild(link);
+    window.URL.revokeObjectURL(url);
+
+    toast.success("Expense details downloaded successfully.");
+  } catch (error) {
+    console.log(error);
+    toast.error("Failed to download file.");
+  }
+}
+
 
   useEffect(() => {
     fetchExpense()
@@ -62,7 +90,9 @@ const Expense = () => {
           <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
             <div className="flex justify-between items-start">
               <p className="text-lg">Expense Transaction Details</p>
-              <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+              <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer"
+              onClick={downloadExpenseData}
+              >
                 <Download size={15} />
                 Download
               </button>

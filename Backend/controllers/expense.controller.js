@@ -1,4 +1,5 @@
 import Expense from "../model/expense.model.js"
+import xlsx from 'xlsx'
 
 export const addExpense = async (req, res, next) => {
   try {
@@ -15,7 +16,7 @@ export const addExpense = async (req, res, next) => {
 
     res.status(201).send({ message: "Expense added successfully", expense });
 
-    // console.log(income)
+    // console.log(Expense)
   } catch (error) {
     next(error);
     console.log(error);
@@ -54,6 +55,31 @@ export const deleteExpense = async (req,res,next)=>{
     
 }
 
-export const downloadExpenseExcel = async() =>{
+export const downloadExpenseExcel = async(req,res,next) =>{
 
+   try {
+     
+      const Expenses = await Expense.find({ userId: req.user.id }).sort({
+        date: -1,
+      });
+      
+      console.log(Expenses)
+      const data = Expenses.map((Expense) => ({
+        category: Expense.category,
+        amount: Expense.amount,
+        date: Expense.date,
+      }));
+      console.log(data)
+      const wb = xlsx.utils.book_new();
+      const ws = xlsx.utils.json_to_sheet(data);
+      xlsx.utils.book_append_sheet(wb, ws, "Expense");
+      xlsx.writeFile(wb, "expense_details.xlsx");
+      res.download("expense_details.xlsx");
+  
+       
+  
+    } catch (error) {
+      next(error);
+      console.log(error);
+    }
 }

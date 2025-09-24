@@ -31,31 +31,35 @@ const Income = () => {
     }
   };
 
- async function donwloadIncomeData  (){
-  try {
-    const response = await axiosInstance.get(API_PATHS.INCOME.DOWNLOAD_INCOME)
-    
-      const url = window.URL.createObjectURL(new Blob([response.data]));
+ async function downloadIncomeData() {
+   try {
+     const response = await axiosInstance.get(
+       API_PATHS.INCOME.DOWNLOAD_INCOME,
+       {
+         responseType: "blob", // IMPORTANT: ensures binary data is handled correctly
+       }
+     );
 
-      const link = document.createElement("a");
+     // create a URL for the blob
+     const url = window.URL.createObjectURL(
+       new Blob([response.data], { type: response.data.type })
+     );
 
-      link.href = url;
-      link.setAttribute("download", "income_details.xlsx");
+     const link = document.createElement("a");
+     link.href = url;
+     link.setAttribute("download", "income_details.xlsx");
+     document.body.appendChild(link);
+     link.click();
+     link.parentNode.removeChild(link);
+     window.URL.revokeObjectURL(url);
 
-      document.body.appendChild(link);
+     toast.success("Income details downloaded successfully.");
+   } catch (error) {
+     console.log(error);
+     toast.error("Failed to download file.");
+   }
+ }
 
-      link.click();
-      link.parentNode.removeChild(link);
-      window.URL.revokeObjectURL(url);
-
-      toast.success("Income details downloaded successfully.");
-    
-  } catch (error) {
-    console.log(error)
-    
-  }
-
-  } 
 
   useEffect(() => {
     fetchIncome();
@@ -98,7 +102,7 @@ const Income = () => {
             <div className="flex justify-between items-start">
               <p className="text-lg">Income Transaction Details</p>
               <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer"
-              onClick={donwloadIncomeData}
+              onClick={downloadIncomeData}
               >
                 <Download size={15} />
                 Download

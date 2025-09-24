@@ -11,7 +11,7 @@ const useUserAuth = () => {
 
      useEffect(() => {
        let isMounted = true;
-      //  if (user) return;
+       if (user) return;
 
        const fetchUserInfo = async () => {
          try {

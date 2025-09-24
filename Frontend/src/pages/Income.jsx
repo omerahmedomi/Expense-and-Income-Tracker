@@ -9,6 +9,7 @@ import { API_PATHS } from "../utils/apiPaths";
 import { useEffect } from "react";
 import CustomBarChart from "../components/Charts/CustomBarChart";
 import moment from "moment";
+import toast from "react-hot-toast";
 
 const Income = () => {
   useUserAuth();
@@ -29,6 +30,32 @@ const Income = () => {
       setIsLoading(false);
     }
   };
+
+ async function donwloadIncomeData  (){
+  try {
+    const response = await axiosInstance.get(API_PATHS.INCOME.DOWNLOAD_INCOME)
+    
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.setAttribute("download", "income_details.xlsx");
+
+      document.body.appendChild(link);
+
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      toast.success("Income details downloaded successfully.");
+    
+  } catch (error) {
+    console.log(error)
+    
+  }
+
+  } 
 
   useEffect(() => {
     fetchIncome();
@@ -70,7 +97,9 @@ const Income = () => {
           <div className="recent-income px-6 py-6 rounded-2xl shadow border border-blue-50 ">
             <div className="flex justify-between items-start">
               <p className="text-lg">Income Transaction Details</p>
-              <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer">
+              <button className="border border-blue-50 bg-purple-50 rounded-lg px-4 py-2 text-xs flex items-center justify gap-x-1 hover:text-purple-500 transition cursor-pointer"
+              onClick={donwloadIncomeData}
+              >
                 <Download size={15} />
                 Download
               </button>

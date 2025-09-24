@@ -83,7 +83,7 @@ const AddModal = ({ isOpen, close, type, loadData }) => {
     <>
       <Toaster />
       {isOpen && (
-        <div className="fixed inset-0 w-full  py-8 overflow-y-scroll bg-black/20 flex flex-col  items-center  ">
+        <div className="fixed inset-0 w-full z-50  py-8 overflow-y-scroll bg-black/20 flex flex-col  items-center  ">
           <div className="w-9/10 sm:max-w-160 bg-white  flex flex-col space-y-4 rounded-md ">
             <div className="flex justify-between items-center border-b p-5 border-blue-100  ">
               <p className="text-lg font-semibold">Add {type}</p>

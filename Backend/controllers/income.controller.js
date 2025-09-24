@@ -1,4 +1,5 @@
 import Income from "../model/income.model.js";
+import xlsx from 'xlsx'
 
 export const addIncome = async (req, res, next) => {
   try {
@@ -50,6 +51,30 @@ export const deleteIncome = async (req, res, next) => {
   }
 };
 
-export const downloadIncomeExcel = async () =>{
+export const downloadIncomeExcel = async (req, res, next) => {
+  try {
+   
+    const Incomes = await Income.find({ userId: req.user.id }).sort({
+      date: -1,
+    });
+    
+    console.log(Incomes)
+    const data = Incomes.map((income) => ({
+      source: income.source,
+      amount: income.amount,
+      date: income.date,
+    }));
+    console.log(data)
+    const wb = xlsx.utils.book_new();
+    const ws = xlsx.utils.json_to_sheet(data);
+    xlsx.utils.book_append_sheet(wb, ws, "Income");
+    xlsx.writeFile(wb, "income_details.xlsx");
+    res.download("income_details.xlsx");
 
-}
+     
+
+  } catch (error) {
+    next(error);
+    console.log(error);
+  }
+};

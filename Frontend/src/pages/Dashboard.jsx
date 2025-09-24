@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import {
-  CreditCard,
   CreditCardIcon,
-  LucideCreditCard,
-  IdCard,
   Wallet2,
   HandCoins,
   DollarSign,
@@ -29,9 +26,9 @@ const Dashboard = () => {
   const fetchDashboardData = async () => {
     try {
       const response = await axiosInstance.get(API_PATHS.DASHBOARD.GET_DATA);
-      console.log(response);
+     
       setData(response.data.data);
-      console.log(data);
+      
     } catch (error) {
       console.log(error);
     } finally {
@@ -40,15 +37,8 @@ const Dashboard = () => {
   };
   useEffect(() => {
     fetchDashboardData();
-    console.log(data);
   }, []);
-  // if(loading){
-  //   return <div><Loader/></div>
-  // }
-
-  // if(loading){
-  //   return <div className="min-[1105px]:ml-64"><Loader/></div>
-  // }
+  
   return (
     <>
       <Header />
@@ -186,8 +176,6 @@ const Dashboard = () => {
                   </button>
                 </div>
                 <div className="space-y-2 mt-2">
-                  {/* <Transacton where={"dashboard"} />
-                  <Transacton where={"dashboard"} /> */}
 
                   {data.recentIncomes.map((transaction) => (
                     <Transacton

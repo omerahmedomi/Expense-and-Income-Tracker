@@ -5,7 +5,6 @@ export const addIncome = async (req, res, next) => {
   try {
     const { source, amount, emoji, date, user } = req.body.data;
 
-    console.log(source, amount, emoji, date, user);
     const income = await Income.create({
       source,
       amount,
@@ -16,7 +15,7 @@ export const addIncome = async (req, res, next) => {
 
     res.status(201).send({ message: "Income added successfully", income });
 
-    // console.log(income)
+
   } catch (error) {
     next(error);
     console.log(error);
@@ -24,7 +23,7 @@ export const addIncome = async (req, res, next) => {
 };
 export const getAllIncome = async (req, res, next) => {
   try {
-    console.log(req.user);
+    
     const userIncomes = await Income.find({ userId: req.user._id }).sort({
       date: 1,
     });
@@ -34,13 +33,13 @@ export const getAllIncome = async (req, res, next) => {
       .send({ message: "User incomes fetched successfully", userIncomes });
   } catch (error) {
     next(error);
-    console.log();
+    console.log(error);
   }
 };
 export const deleteIncome = async (req, res, next) => {
   try {
     const { id } = req.params;
-    console.log(req.params);
+   
     const deletedIncome = await Income.findByIdAndDelete(id, { new: true });
     res
       .status(200)
@@ -58,13 +57,13 @@ export const downloadIncomeExcel = async (req, res, next) => {
       date: -1,
     });
     
-    console.log(Incomes)
+  
     const data = Incomes.map((income) => ({
       source: income.source,
       amount: income.amount,
       date: income.date,
     }));
-    console.log(data)
+ 
     const wb = xlsx.utils.book_new();
     const ws = xlsx.utils.json_to_sheet(data);
     xlsx.utils.book_append_sheet(wb, ws, "Income");

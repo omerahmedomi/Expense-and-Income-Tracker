@@ -5,17 +5,14 @@ export const getDashboardData = async (req, res, next) => {
   try {
     let totalIncome = 0;
     let totalExpense = 0;
-    // let recentIncomes ;
-    // let recentExpensess ;
-    // let recentTransactions;
+  
     // Total Income Calculation
     const incomes = await Income.find({ userId: req.user.id }).select("amount");
 
     incomes.map((income) => {
       totalIncome = totalIncome + income.amount;
     });
-    console.log(incomes);
-    console.log(totalIncome);
+   
     // Total Expense Calculation
     const expenses = await Expense.find({ userId: req.user.id }).select(
       "amount"
@@ -24,7 +21,7 @@ export const getDashboardData = async (req, res, next) => {
     expenses.map((expense) => {
       totalExpense = totalExpense + expense.amount;
     });
-    console.log(totalExpense);
+    
 
     // Recent Income Calculation.
 

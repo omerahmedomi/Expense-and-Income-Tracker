@@ -9,7 +9,8 @@ import { UserContext } from "../context/UserContext";
 const SignUp = () => {
   const [userInfo, setUserInfo] = useState(null);
   const [error, setError] = useState("");
-  const { user, updateUser } = useContext(UserContext);
+  const {  updateUser } = useContext(UserContext);
+  const [loading,setLoading] = useState(false)
 
   const navigate = useNavigate();
 
@@ -40,6 +41,7 @@ const SignUp = () => {
     }
 
     try {
+      setLoading(true)
       const response = await axiosInstance.post(API_PATHS.AUTH.REGISTER, {
         fullName: userInfo.fullName,
         email: userInfo.email,
@@ -60,6 +62,8 @@ const SignUp = () => {
       } else {
         setError("Something went wrong. Please try again later.");
       }
+    } finally{
+      setLoading(false)
     }
   }
 
@@ -119,7 +123,7 @@ const SignUp = () => {
           className="border w-full py-2.5 rounded-md bg-purple-500 text-white text-sm font-semibold cursor-pointer hover:bg-purple-400 transition-colors duration-300"
           onClick={signUpUser}
         >
-          SIGN UP
+          {loading ? "SIGNING UP" : "SIGN UP"}
         </button>
         <p className="text-sm">
           Already have an account?

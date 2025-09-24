@@ -3,8 +3,8 @@ import React from "react";
 const CustomBarChartTooltip = ({ active, payload }) => {
    
   if (active && payload && payload.length) {
-    //  console.log("Payload",payload);
-     const { _id, amount,category,source ,date} = payload[0].payload;
+   
+     const { _id, amount,category,source } = payload[0].payload;
     return (
       <div className="bg-white shadow-md rounded-lg p-2 border border-gray-300">
         <p className="text-xs font-semibold text-purple-800 mb-1 capitalize">

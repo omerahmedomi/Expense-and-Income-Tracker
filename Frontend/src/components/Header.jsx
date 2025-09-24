@@ -6,9 +6,8 @@ import {
   Wallet2,
   XIcon,
 } from "lucide-react";
-import React, { useContext, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import Toaster from 'react-hot-toast'
+import  { useContext, useState } from "react";
+import {  NavLink, useNavigate } from "react-router-dom";
 import { UserContext } from "../context/UserContext";
 
 const Header = () => {

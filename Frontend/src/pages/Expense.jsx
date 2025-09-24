@@ -19,9 +19,8 @@ const Expense = () => {
     try {
       setIsLoading(true);
       const response = await axiosInstance.get(API_PATHS.EXPENSE.GET_ALL_EXPENSE);
-      console.log(response);
       setExpenses(response.data.userExpenses);
-      console.log(expenses);
+    
     } catch (error) {
       console.log(error);
     } finally {

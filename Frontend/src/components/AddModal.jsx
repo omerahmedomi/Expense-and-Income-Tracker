@@ -1,15 +1,4 @@
-import {
-  GalleryHorizontal,
-  GalleryThumbnails,
-  Image,
-  Loader,
-  LoaderPinwheel,
-  LucideGalleryThumbnails,
-  Mountain,
-  XCircle,
-  XIcon,
-} from "lucide-react";
-Input;
+import { Image, Loader, XCircle } from "lucide-react";
 
 import Input from "./Input";
 import Picker from "emoji-picker-react";
@@ -33,7 +22,7 @@ const AddModal = ({ isOpen, close, type, loadData }) => {
   const { user } = useContext(UserContext);
 
   const handleChange = (event) => {
-    console.log(Info);
+   
     setInfo((prev) => ({
       ...prev,
       [event.target.name]: event.target.value,
@@ -69,7 +58,6 @@ const AddModal = ({ isOpen, close, type, loadData }) => {
         }
       );
       close();
-      console.log(result);
       loadData();
       toast.success(`${type} added successfully`, { duration: 3000 });
     } catch (error) {

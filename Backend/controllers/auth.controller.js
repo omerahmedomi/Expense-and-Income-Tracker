@@ -15,7 +15,7 @@ export const registerUser = async (req, res, next) => {
   try {
     const { fullName, email, password } = req.body;
 
-    console.log(req.body);
+  
 
     const existingUser = await User.findOne({ email });
 
@@ -66,7 +66,7 @@ export const registerUser = async (req, res, next) => {
 
 export const loginUser = async (req, res, next) => {
   const { email, password } = req.body;
-  console.log(req.body)
+  
   try {
     const user = await User.findOne({ email });
     if (!user) {
@@ -97,7 +97,7 @@ export const loginUser = async (req, res, next) => {
   }
 };
 
-export const getUserInfo = async (req, res) => {
+export const getUserInfo = async (req, res,next) => {
 
   try {
     const user = await User.findById(req.user.id).select("-password");
@@ -108,9 +108,8 @@ export const getUserInfo = async (req, res) => {
 
     res.status(200).json(user);
   } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Error getting user info", error: error.message });
+    next(error)
+    console.log(error)
   }
 };
 

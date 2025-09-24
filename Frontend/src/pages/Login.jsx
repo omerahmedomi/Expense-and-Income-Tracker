@@ -10,10 +10,11 @@ import { API_PATHS } from "../utils/apiPaths";
 const Login = () => {
   const [userInfo, setUserInfo] = useState(null);
   const { user, updateUser } = useContext(UserContext);
+  const [loading,setLoading] = useState(false)
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const handleChange = (event) => {
-    console.log(userInfo);
+   
     setError("");
     setUserInfo((prev) => ({
       ...prev,
@@ -27,12 +28,13 @@ const Login = () => {
       return;
     }
     try {
+      setLoading(true)
       const response = await axiosInstance.post(API_PATHS.AUTH.LOGIN, {
         email: userInfo.email,
         password: userInfo.password,
       });
 
-      console.log(response);
+    
 
       const { token, user } = response.data;
 
@@ -48,6 +50,8 @@ const Login = () => {
       } else {
         setError("Something went wrong. Please try again later.");
       }
+    }finally{
+      setLoading(false)
     }
   };
   return (
@@ -86,7 +90,7 @@ const Login = () => {
             className="border w-full py-2.5 rounded-md bg-purple-500 text-white text-sm font-semibold cursor-pointer hover:bg-purple-400 transition-colors duration-300"
             onClick={() => loginUser()}
           >
-            LOGIN
+           {loading ? 'LOGGING IN' : 'LOGIN'}
           </button>
           <p className="text-sm">
             Don't have an account?

@@ -21,9 +21,9 @@ const Income = () => {
     try {
       setIsLoading(true);
       const response = await axiosInstance.get(API_PATHS.INCOME.GET_ALL_INCOME);
-      console.log(response);
+ 
       setIncomes(response.data.userIncomes);
-      console.log(incomes);
+      
     } catch (error) {
       console.log(error);
     } finally {

@@ -1,17 +1,67 @@
-import React,{useState} from "react";
+import React, { useContext, useState } from "react";
 import Input from "../components/Input";
 import SideCard from "../components/SideCard";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axiosInstance from "../utils/axiosInstance";
+import { API_PATHS } from "../utils/apiPaths";
+import { UserContext } from "../context/UserContext";
 
 const SignUp = () => {
   const [userInfo, setUserInfo] = useState(null);
+  const [error, setError] = useState("");
+  const { user, updateUser } = useContext(UserContext);
+
+  const navigate = useNavigate();
+
   const handleChange = (event) => {
-    console.log(userInfo);
+    setError('')
+    console.log(userInfo)
     setUserInfo((prev) => ({
       ...prev,
       [event.target.name]: event.target.value,
     }));
   };
+
+  async function signUpUser() {
+    if (
+      !userInfo?.fullName ||
+      !userInfo?.email ||
+      !userInfo?.password ||
+      !userInfo.confirmPassword
+    ) {
+      setError("Please fill all the fields");
+      return;
+    }
+    console.log(userInfo?.password,userInfo?.confirmPassword)
+    if(userInfo?.password !== userInfo?.confirmPassword)
+    {
+      setError(`Password confirmation doesn't match`)
+      return
+    }
+
+    try {
+      const response = await axiosInstance.post(API_PATHS.AUTH.REGISTER, {
+        fullName: userInfo.fullName,
+        email: userInfo.email,
+        password: userInfo.password,
+      });
+
+      const { token, user } = response.data;
+
+      if (token) {
+        localStorage.setItem("token", token);
+        updateUser(user);
+        navigate("/dashboard");
+      }
+    } catch (error) {
+      console.log(error);
+      if (error.response && error.response.data.error) {
+        setError(error.response.data.error);
+      } else {
+        setError("Something went wrong. Please try again later.");
+      }
+    }
+  }
 
   return (
     <div className="flex min-h-svh">
@@ -24,7 +74,9 @@ const SignUp = () => {
             Welcome to Your Expense Tracker
           </h2>
           <p className="text-xs">Please Enter Your Login Details</p>
+          <p className="text-xs  text-red-600 h-2">{error}</p>
         </div>
+
         <div className="space-y-6  md:grid grid-cols-2 gap-4">
           <div className="space-y-3">
             <p className="text-sm">Full Name</p>
@@ -55,10 +107,18 @@ const SignUp = () => {
           </div>
           <div className="space-y-3 ">
             <p className="text-sm">Confirm Password</p>
-            <Input type="password" placeholder="Repeat password" name="confirmPassword" onchange={handleChange} />
+            <Input
+              type="password"
+              placeholder="Repeat password"
+              name="confirmPassword"
+              onchange={handleChange}
+            />
           </div>
         </div>
-        <button className="border w-full py-2.5 rounded-md bg-purple-500 text-white text-sm font-semibold cursor-pointer hover:bg-purple-400 transition-colors duration-300">
+        <button
+          className="border w-full py-2.5 rounded-md bg-purple-500 text-white text-sm font-semibold cursor-pointer hover:bg-purple-400 transition-colors duration-300"
+          onClick={signUpUser}
+        >
           SIGN UP
         </button>
         <p className="text-sm">

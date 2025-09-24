@@ -23,7 +23,7 @@ import CustomBarChart from "../components/Charts/CustomBarChart";
 import moment from "moment";
 
 const Dashboard = () => {
-  // useUserAuth()
+  useUserAuth()
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(true);
   const fetchDashboardData = async () => {

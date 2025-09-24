@@ -54,7 +54,7 @@ export const getDashboardData = async (req, res, next) => {
     const sixtyDaysAgo = new Date();
     sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
 
-    const last60DaysIncome = await Income.find({
+    const last60DaysIncome = await Income.find({userId:req.user.id,
       date: { $gte: sixtyDaysAgo },
     }).sort({date:-1});
 
@@ -63,6 +63,7 @@ export const getDashboardData = async (req, res, next) => {
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
     const last30DaysExpense = await Expense.find({
+      userId: req.user.id,
       date: { $gte: thirtyDaysAgo },
     }).sort({ date: -1 });
 

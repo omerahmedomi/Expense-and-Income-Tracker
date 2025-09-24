@@ -36,11 +36,11 @@ const Income = () => {
      const response = await axiosInstance.get(
        API_PATHS.INCOME.DOWNLOAD_INCOME,
        {
-         responseType: "blob", // IMPORTANT: ensures binary data is handled correctly
+         responseType: "blob", 
        }
      );
 
-     // create a URL for the blob
+     
      const url = window.URL.createObjectURL(
        new Blob([response.data], { type: response.data.type })
      );
